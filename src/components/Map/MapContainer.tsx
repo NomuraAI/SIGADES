@@ -455,35 +455,35 @@ const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVe
             url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
             attribution: '&copy; OSM',
             name: 'Peta Jalan',
-            icon: <MapIcon size={20} />,
+            icon: <MapIcon size={18} />,
             color: 'bg-blue-500'
         },
         satellite: {
             url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
             attribution: '&copy; Esri',
             name: 'Satelit',
-            icon: <Satellite size={20} />,
+            icon: <Satellite size={18} />,
             color: 'bg-emerald-600'
         },
         terrain: {
             url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
             attribution: '&copy; Esri',
             name: 'Topografi',
-            icon: <Mountain size={20} />,
+            icon: <Mountain size={18} />,
             color: 'bg-amber-600'
         },
         google_streets: {
             url: 'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
             attribution: '&copy; Google Maps',
             name: 'Google Maps',
-            icon: <Globe size={20} />,
+            icon: <Globe size={18} />,
             color: 'bg-red-600'
         },
         google_hybrid: {
             url: 'https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}',
             attribution: '&copy; Google Hybrid',
             name: 'Google Hybrid',
-            icon: <Satellite size={20} />,
+            icon: <Satellite size={18} />,
             color: 'bg-indigo-600'
         }
     };
@@ -1352,17 +1352,17 @@ const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVe
                 )}
             </LMapContainer>
 
-            {/* Float Controls */}
-            <div className="absolute top-4 right-4 z-[400] flex flex-col gap-3">
+            {/* Float Controls (Right Toolbar — Precision Aligned 44px Column) */}
+            <div className="absolute top-3 right-2.5 z-[400] flex flex-col items-center gap-2">
                 {/* My Location Button */}
                 <div className="group relative">
                     <button
                         onClick={handleMyLocation}
-                        className="bg-white p-2.5 rounded-lg shadow-xl border border-slate-200 hover:bg-slate-50 transition-colors"
+                        className="w-11 h-11 flex items-center justify-center bg-white rounded-xl shadow-lg border border-slate-200/90 hover:bg-slate-50 transition-colors"
                     >
-                        {isLocating ? <Loader2 size={20} className="animate-spin text-lobar-blue" /> : <Navigation size={20} className={userLocation ? 'text-lobar-blue fill-current' : 'text-slate-600'} />}
+                        {isLocating ? <Loader2 size={18} className="animate-spin text-lobar-blue" /> : <Navigation size={18} className={userLocation ? 'text-lobar-blue fill-current' : 'text-slate-600'} />}
                     </button>
-                    <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-2 py-1 bg-slate-800 text-white text-[10px] rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                    <span className="absolute right-full mr-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 bg-slate-800 text-white text-[10px] font-bold rounded-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-xl">
                         Lokasi Saya
                     </span>
                 </div>
@@ -1371,29 +1371,29 @@ const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVe
                 <div className="group relative">
                     <button
                         onClick={() => setIsPrintOpen(true)}
-                        className="bg-[#002e5d] text-white p-2.5 rounded-lg shadow-xl border border-white/20 hover:bg-[#004080] transition-colors"
+                        className="w-11 h-11 flex items-center justify-center bg-[#002e5d] text-white rounded-xl shadow-lg border border-[#002e5d] hover:bg-[#004080] transition-colors"
                     >
-                        <Printer size={20} />
+                        <Printer size={18} />
                     </button>
-                    <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-2 py-1 bg-slate-800 text-white text-[10px] font-bold rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-xl">
+                    <span className="absolute right-full mr-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 bg-slate-800 text-white text-[10px] font-bold rounded-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-xl">
                         Cetak Peta Kartografi
                     </span>
                 </div>
 
-                {/* Layer Switcher */}
-                <div className="bg-white  p-1.5 rounded-xl shadow-2xl border border-white/20 flex flex-col gap-1.5">
+                {/* Basemap Switcher */}
+                <div className="w-11 bg-white p-1 rounded-xl shadow-lg border border-slate-200/90 flex flex-col items-center gap-1">
                     {(Object.keys(layers) as Array<keyof typeof layers>).map((key) => (
-                        <div key={key} className="group relative">
+                        <div key={key} className="group relative w-full flex justify-center">
                             <button
                                 onClick={() => setActiveLayer(key)}
-                                className={`p-2.5 rounded-lg transition-all duration-300 flex items-center justify-center
+                                className={`w-9 h-9 rounded-lg transition-all duration-200 flex items-center justify-center
                                     ${activeLayer === key
-                                        ? `${layers[key].color} text-white shadow-lg scale-105`
+                                        ? `${layers[key].color} text-white shadow-sm`
                                         : 'text-slate-400 hover:bg-slate-100 hover:text-slate-600'}`}
                             >
                                 {layers[key].icon}
                             </button>
-                            <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-2 py-1 bg-slate-800 text-white text-[10px] font-bold rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-xl">
+                            <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-2.5 py-1 bg-slate-800 text-white text-[10px] font-bold rounded-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-xl">
                                 {layers[key].name}
                             </span>
                         </div>
