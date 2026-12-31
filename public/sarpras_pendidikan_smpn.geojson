@@ -1,0 +1,1552 @@
+{
+  "type": "FeatureCollection",
+  "name": "SMPN_Lombok_Barat",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 0,
+        "kode": "",
+        "nama": "SMPN 1 Gerung",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Gerung Utara",
+        "kecamatan": "Gerung",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.6849,
+        "longitude": 116.12381,
+        "latitude_dms": "8° 41' 5.641\" S",
+        "longitude_dms": "116° 7' 25.718\" E",
+        "autoFilledLocation": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.12381,
+          -8.6849
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 1,
+        "kode": "",
+        "nama": "SMPN 5 Gerung",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Gerung Selatan",
+        "kecamatan": "Gerung",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.696269,
+        "longitude": 116.127302,
+        "latitude_dms": "8° 41' 46.569\" S",
+        "longitude_dms": "116° 7' 38.286\" E",
+        "autoFilledLocation": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.127302,
+          -8.696269
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 2,
+        "kode": "",
+        "nama": "SMPN 2 Gerung",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Dasan Geres",
+        "kecamatan": "Gerung",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.68595,
+        "longitude": 116.141681,
+        "latitude_dms": "8° 41' 9.421\" S",
+        "longitude_dms": "116° 8' 30.050\" E",
+        "autoFilledLocation": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.141681,
+          -8.68595
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 3,
+        "kode": "",
+        "nama": "SMPN 4 Gerung",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Dasan Tapen",
+        "kecamatan": "Gerung",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.66619,
+        "longitude": 116.133569,
+        "latitude_dms": "8° 39' 58.285\" S",
+        "longitude_dms": "116° 8' 0.848\" E",
+        "autoFilledLocation": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.133569,
+          -8.66619
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 4,
+        "kode": "",
+        "nama": "SMPN 3 Gerung",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Kebon Ayu",
+        "kecamatan": "Gerung",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.677051,
+        "longitude": 116.087632,
+        "latitude_dms": "8° 40' 37.382\" S",
+        "longitude_dms": "116° 5' 15.475\" E",
+        "autoFilledLocation": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.087632,
+          -8.677051
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 5,
+        "kode": "BL 36",
+        "nama": "SMPN 1 BATULAYAR",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Senteluk",
+        "kecamatan": "Batulayar",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.533083,
+        "longitude": 116.073567,
+        "latitude_dms": "8° 31' 59.100\" S",
+        "longitude_dms": "116° 4' 24.840\" E",
+        "autoFilledLocation": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.073567,
+          -8.533083
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 6,
+        "kode": "GS 59",
+        "nama": "SMPN 1 Gunungsari",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Gunungsari",
+        "kecamatan": "Gunungsari",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.541342,
+        "longitude": 116.101547,
+        "latitude_dms": "8° 32' 28.830\" S",
+        "longitude_dms": "116° 6' 5.570\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.101547,
+          -8.541342
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 7,
+        "kode": "GS 60",
+        "nama": "SMPN 2 Gunungsari",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Mekar Sari",
+        "kecamatan": "Gunungsari",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.547367,
+        "longitude": 116.135768,
+        "latitude_dms": "8° 32' 42.730\" S",
+        "longitude_dms": "116° 8' 1.470\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.135768,
+          -8.547367
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 8,
+        "kode": "BL 37",
+        "nama": "SMPN 2 Batulayar",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Sandik",
+        "kecamatan": "Batulayar",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.533731,
+        "longitude": 116.086275,
+        "latitude_dms": "8° 32' 1.430\" S",
+        "longitude_dms": "116° 5' 10.590\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.086275,
+          -8.533731
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 9,
+        "kode": "GS 61",
+        "nama": "SMPN 3 Gunungsari",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Jatisela",
+        "kecamatan": "Gunungsari",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.552603,
+        "longitude": 116.083669,
+        "latitude_dms": "8° 33' 9.370\" S",
+        "longitude_dms": "116° 5' 1.210\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.083669,
+          -8.552603
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 10,
+        "kode": "GS 62",
+        "nama": "SMPN 4 Gunungsari",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Ranjok",
+        "kecamatan": "Gunungsari",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.549625,
+        "longitude": 116.122442,
+        "latitude_dms": "8° 32' 58.650\" S",
+        "longitude_dms": "116° 7' 20.790\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.122442,
+          -8.549625
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 11,
+        "kode": "LA 37",
+        "nama": "SMPN 1 Labuapi",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Bagik Polak Barat",
+        "kecamatan": "Labuapi",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.634932,
+        "longitude": 116.124215,
+        "latitude_dms": "8° 38' 5.755\" S",
+        "longitude_dms": "116° 7' 27.172\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.124215,
+          -8.634932
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 12,
+        "kode": "LA 38",
+        "nama": "SMPN 2 Labuapi",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Karang Bongkot",
+        "kecamatan": "Labuapi",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.634729,
+        "longitude": 116.094614,
+        "latitude_dms": "8° 38' 5.023\" S",
+        "longitude_dms": "116° 5' 40.609\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.094614,
+          -8.634729
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 13,
+        "kode": "LA 39",
+        "nama": "SMPN 3 Labuapi",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Merembu",
+        "kecamatan": "Labuapi",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.617924,
+        "longitude": 116.160959,
+        "latitude_dms": "8° 37' 4.527\" S",
+        "longitude_dms": "116° 9' 39.452\" E",
+        "autoFilledLocation": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.160959,
+          -8.617924
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 14,
+        "kode": "KE 44",
+        "nama": "SMPN 1 Kediri",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Kediri",
+        "kecamatan": "Kediri",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.635403,
+        "longitude": 116.147676,
+        "latitude_dms": "8° 38' 7.450\" S",
+        "longitude_dms": "116° 8' 51.633\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.147676,
+          -8.635403
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 15,
+        "kode": "KE 45",
+        "nama": "SMPN 2 Kediri",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Banyumulek",
+        "kecamatan": "Kediri",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.647729,
+        "longitude": 116.113715,
+        "latitude_dms": "8° 38' 51.825\" S",
+        "longitude_dms": "116° 6' 49.375\" E",
+        "autoFilledLocation": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.113715,
+          -8.647729
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 16,
+        "kode": "KU 29",
+        "nama": "SMPN 1 Kuripan",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Kuripan",
+        "kecamatan": "Kuripan",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.668075,
+        "longitude": 116.160546,
+        "latitude_dms": "8° 40' 5.071\" S",
+        "longitude_dms": "116° 9' 37.967\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.160546,
+          -8.668075
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 17,
+        "kode": "KU 30",
+        "nama": "SMPN 2 Kuripan",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Kuripan Utara",
+        "kecamatan": "Kuripan",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.642929,
+        "longitude": 116.182765,
+        "latitude_dms": "8° 38' 34.543\" S",
+        "longitude_dms": "116° 10' 57.954\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.182765,
+          -8.642929
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 18,
+        "kode": "KU 31",
+        "nama": "SMPN 3 Kuripan",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Kuripan Selatan",
+        "kecamatan": "Kuripan",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.690419,
+        "longitude": 116.173522,
+        "latitude_dms": "8° 41' 25.510\" S",
+        "longitude_dms": "116° 10' 24.680\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.173522,
+          -8.690419
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 19,
+        "kode": "KU 32",
+        "nama": "SMPN 4 Kuripan",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Jagaraga",
+        "kecamatan": "Kuripan",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.659829,
+        "longitude": 116.155829,
+        "latitude_dms": "8° 39' 35.385\" S",
+        "longitude_dms": "116° 9' 20.984\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.155829,
+          -8.659829
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 20,
+        "kode": "LE 37",
+        "nama": "SMPN 1 Lembar",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Lembar Selatan",
+        "kecamatan": "Lembar",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.712133,
+        "longitude": 116.075819,
+        "latitude_dms": "8° 42' 43.680\" S",
+        "longitude_dms": "116° 4' 32.950\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.075819,
+          -8.712133
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 21,
+        "kode": "LE 38",
+        "nama": "SMPN 2 Lembar",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Sekotong Timur",
+        "kecamatan": "Lembar",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.755886,
+        "longitude": 116.083717,
+        "latitude_dms": "8° 45' 21.190\" S",
+        "longitude_dms": "116° 5' 1.380\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.083717,
+          -8.755886
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 22,
+        "kode": "LE 39",
+        "nama": "SMPN 3 Lembar",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Mareje",
+        "kecamatan": "Lembar",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.790858,
+        "longitude": 116.103289,
+        "latitude_dms": "8° 47' 27.088\" S",
+        "longitude_dms": "116° 6' 11.840\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.103289,
+          -8.790858
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 23,
+        "kode": "LE 40",
+        "nama": "SMPN 4 Lembar",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Mareje Timur",
+        "kecamatan": "Lembar",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.775892,
+        "longitude": 116.117728,
+        "latitude_dms": "8° 46' 33.213\" S",
+        "longitude_dms": "116° 7' 3.822\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.117728,
+          -8.775892
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 24,
+        "kode": "LE 41",
+        "nama": "SMPN 5 Lembar",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Jembatan Kembar Timur",
+        "kecamatan": "Lembar",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.705019,
+        "longitude": 116.091782,
+        "latitude_dms": "8° 42' 18.069\" S",
+        "longitude_dms": "116° 5' 30.417\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.091782,
+          -8.705019
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 25,
+        "kode": "NA 69",
+        "nama": "SMPN 1 Narmada",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Lembuak",
+        "kecamatan": "Narmada",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.597033,
+        "longitude": 116.196609,
+        "latitude_dms": "8° 35' 49.320\" S",
+        "longitude_dms": "116° 11' 47.793\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.196609,
+          -8.597033
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 26,
+        "kode": "NA 70",
+        "nama": "SMPN 2 Narmada",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Sesaot",
+        "kecamatan": "Narmada",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.540954,
+        "longitude": 116.24685,
+        "latitude_dms": "8° 32' 27.436\" S",
+        "longitude_dms": "116° 14' 48.660\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.24685,
+          -8.540954
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 27,
+        "kode": "NA 73",
+        "nama": "SMPN 5 Narmada",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Suranadi",
+        "kecamatan": "Narmada",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.560784,
+        "longitude": 116.236711,
+        "latitude_dms": "8° 33' 38.824\" S",
+        "longitude_dms": "116° 14' 12.160\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.236711,
+          -8.560784
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 28,
+        "kode": "NA 71",
+        "nama": "SMPN 3 Narmada",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Sedau",
+        "kecamatan": "Narmada",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.579429,
+        "longitude": 116.253862,
+        "latitude_dms": "8° 34' 45.945\" S",
+        "longitude_dms": "116° 15' 13.902\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.253862,
+          -8.579429
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 29,
+        "kode": "NA 72",
+        "nama": "SMPN 4 Narmada",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Dasan Tereng",
+        "kecamatan": "Narmada",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.598198,
+        "longitude": 116.181033,
+        "latitude_dms": "8° 35' 53.513\" S",
+        "longitude_dms": "116° 10' 51.719\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.181033,
+          -8.598198
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 30,
+        "kode": "SE 59",
+        "nama": "SMPN 1 Sekotong",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Sekotong Tengah",
+        "kecamatan": "Sekotong",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.781109,
+        "longitude": 116.047596,
+        "latitude_dms": "8° 46' 51.991\" S",
+        "longitude_dms": "116° 2' 51.344\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.047596,
+          -8.781109
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 31,
+        "kode": "SE 60",
+        "nama": "SMPN 2 Sekotong",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Pelangan",
+        "kecamatan": "Sekotong",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.782782,
+        "longitude": 115.927885,
+        "latitude_dms": "8° 46' 58.017\" S",
+        "longitude_dms": "115° 55' 40.384\" E",
+        "autoFilledLocation": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.927885,
+          -8.782782
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 32,
+        "kode": "SE 61",
+        "nama": "SMPN 3 Sekotong",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Buwun Mas",
+        "kecamatan": "Sekotong",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.849391,
+        "longitude": 116.053,
+        "latitude_dms": "8° 50' 57.808\" S",
+        "longitude_dms": "116° 3' 10.800\" E",
+        "autoFilledLocation": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.053,
+          -8.849391
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 33,
+        "kode": "SE 62",
+        "nama": "SMPN 4 Sekotong",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Kedaro",
+        "kecamatan": "Sekotong",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.766749,
+        "longitude": 115.993668,
+        "latitude_dms": "8° 46' 0.298\" S",
+        "longitude_dms": "115° 59' 37.205\" E",
+        "autoFilledLocation": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.993668,
+          -8.766749
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 34,
+        "kode": "SE 63",
+        "nama": "SMPN 5 Sekotong",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Batu Putih",
+        "kecamatan": "Sekotong",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.770563,
+        "longitude": 115.88439,
+        "latitude_dms": "8° 46' 14.027\" S",
+        "longitude_dms": "115° 53' 3.803\" E",
+        "autoFilledLocation": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.88439,
+          -8.770563
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 35,
+        "kode": "SE 64",
+        "nama": "SMPN 6 Sekotong",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Sekotong Barat",
+        "kecamatan": "Sekotong",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.737053,
+        "longitude": 115.986654,
+        "latitude_dms": "8° 44' 13.391\" S",
+        "longitude_dms": "115° 59' 11.956\" E",
+        "autoFilledLocation": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.986654,
+          -8.737053
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 36,
+        "kode": "LI 50",
+        "nama": "SMPN 1 Lingsar",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Lingsar",
+        "kecamatan": "Lingsar",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.573991,
+        "longitude": 116.173543,
+        "latitude_dms": "8° 34' 26.368\" S",
+        "longitude_dms": "116° 10' 24.756\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.173543,
+          -8.573991
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 37,
+        "kode": "LI 51",
+        "nama": "SMPN 2 Lingsar",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Selat",
+        "kecamatan": "Lingsar",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.581884,
+        "longitude": 116.19937,
+        "latitude_dms": "8° 34' 54.782\" S",
+        "longitude_dms": "116° 11' 57.731\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.19937,
+          -8.581884
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 38,
+        "kode": "LI 52",
+        "nama": "SMPN 3 Lingsar",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Dasan Geria",
+        "kecamatan": "Lingsar",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.559399,
+        "longitude": 116.137209,
+        "latitude_dms": "8° 33' 33.837\" S",
+        "longitude_dms": "116° 8' 13.953\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.137209,
+          -8.559399
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 39,
+        "kode": "LI 53",
+        "nama": "SMPN 4 Lingsar",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Sigerongan",
+        "kecamatan": "Lingsar",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.56797,
+        "longitude": 116.155205,
+        "latitude_dms": "8° 34' 4.691\" S",
+        "longitude_dms": "116° 9' 18.736\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.155205,
+          -8.56797
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 40,
+        "kode": "LI 54",
+        "nama": "SMPN 5 Lingsar",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Batu Mekar",
+        "kecamatan": "Lingsar",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.553971,
+        "longitude": 116.207958,
+        "latitude_dms": "8° 33' 14.296\" S",
+        "longitude_dms": "116° 12' 28.649\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.207958,
+          -8.553971
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 41,
+        "kode": "NA 74",
+        "nama": "SMP Tegar Kelana",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Suranadi",
+        "kecamatan": "Narmada",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.56458,
+        "longitude": 116.231055,
+        "latitude_dms": "8° 33' 52.488\" S",
+        "longitude_dms": "116° 13' 51.799\" E",
+        "autoFilledLocation": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.231055,
+          -8.56458
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 42,
+        "kode": "",
+        "nama": "SATAP 1 BATULAYAR",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Bengkaung",
+        "kecamatan": "Batulayar",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.503034,
+        "longitude": 116.083095,
+        "latitude_dms": "8° 30' 10.922\" S",
+        "longitude_dms": "116° 4' 59.141\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.083095,
+          -8.503034
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 43,
+        "kode": "",
+        "nama": "SATAP 3 GUNUNGSARI",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Bukit Tinggi",
+        "kecamatan": "Gunungsari",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.516658,
+        "longitude": 116.150077,
+        "latitude_dms": "8° 30' 59.967\" S",
+        "longitude_dms": "116° 9' 0.276\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.150077,
+          -8.516658
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 44,
+        "kode": "",
+        "nama": "SATAP 4 GUNUNGSARI",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Mekar Sari",
+        "kecamatan": "Gunungsari",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.536056,
+        "longitude": 116.14277,
+        "latitude_dms": "8° 32' 9.802\" S",
+        "longitude_dms": "116° 8' 33.973\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.14277,
+          -8.536056
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 45,
+        "kode": "",
+        "nama": "SATAP 2 KEDIRI",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Montong Are",
+        "kecamatan": "Kediri",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.637893,
+        "longitude": 116.17239,
+        "latitude_dms": "8° 38' 16.415\" S",
+        "longitude_dms": "116° 10' 20.603\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.17239,
+          -8.637893
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 46,
+        "kode": "",
+        "nama": "SATAP 1 KURIPAN",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Giri Sasak",
+        "kecamatan": "Kuripan",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.714743,
+        "longitude": 116.1637,
+        "latitude_dms": "8° 42' 53.073\" S",
+        "longitude_dms": "116° 9' 49.321\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.1637,
+          -8.714743
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 47,
+        "kode": "",
+        "nama": "SATAP 1 LEMBAR",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Labuan Tereng",
+        "kecamatan": "Lembar",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.730297,
+        "longitude": 116.097729,
+        "latitude_dms": "8° 43' 49.068\" S",
+        "longitude_dms": "116° 5' 51.825\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.097729,
+          -8.730297
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 48,
+        "kode": "",
+        "nama": "SATAP 1 NARMADA",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Sedau",
+        "kecamatan": "Narmada",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.553073,
+        "longitude": 116.27255,
+        "latitude_dms": "8° 33' 11.063\" S",
+        "longitude_dms": "116° 16' 21.181\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.27255,
+          -8.553073
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 49,
+        "kode": "",
+        "nama": "SATAP 2 NARMADA",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Lebah Sempage",
+        "kecamatan": "Narmada",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.530037,
+        "longitude": 116.281628,
+        "latitude_dms": "8° 31' 48.132\" S",
+        "longitude_dms": "116° 16' 53.860\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.281628,
+          -8.530037
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 50,
+        "kode": "",
+        "nama": "SATAP 2 SEKOTONG",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Gili Gede Indah",
+        "kecamatan": "Sekotong",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.743752,
+        "longitude": 115.920813,
+        "latitude_dms": "8° 44' 37.507\" S",
+        "longitude_dms": "115° 55' 14.928\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.920813,
+          -8.743752
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 51,
+        "kode": "",
+        "nama": "SATAP 3 SEKOTONG",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Cendi Manik",
+        "kecamatan": "Sekotong",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.793476,
+        "longitude": 116.066113,
+        "latitude_dms": "8° 47' 36.514\" S",
+        "longitude_dms": "116° 3' 58.008\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.066113,
+          -8.793476
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 52,
+        "kode": "",
+        "nama": "SATAP 4 SEKOTONG",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Kedaro",
+        "kecamatan": "Sekotong",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.766197,
+        "longitude": 115.995997,
+        "latitude_dms": "8° 45' 58.308\" S",
+        "longitude_dms": "115° 59' 45.588\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.995997,
+          -8.766197
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 53,
+        "kode": "",
+        "nama": "SATAP 1 LINGSAR",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Gegerung",
+        "kecamatan": "Lingsar",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.534921,
+        "longitude": 116.153613,
+        "latitude_dms": "8° 32' 5.714\" S",
+        "longitude_dms": "116° 9' 13.007\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.153613,
+          -8.534921
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 54,
+        "kode": "",
+        "nama": "SATAP 2 LINGSAR",
+        "jenjang": "SMP Negeri",
+        "kategori": "Sarpras Pendidikan",
+        "desa": "Giri Madia",
+        "kecamatan": "Lingsar",
+        "kabupaten": "Lombok Barat",
+        "alokasi": "",
+        "sumber": "",
+        "output": "",
+        "latitude": -8.540041,
+        "longitude": 116.167059,
+        "latitude_dms": "8° 32' 24.147\" S",
+        "longitude_dms": "116° 10' 1.413\" E",
+        "autoFilledLocation": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.167059,
+          -8.540041
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,2743 @@
+{
+  "type": "FeatureCollection",
+  "name": "PJU_Kawasan_Senggigi_Inti",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-143",
+        "nomor": "143",
+        "nama": "PJU Eksisting Titik 143",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.504565,
+        "longitude": 116.054446
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.054446,
+          -8.504565
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-144",
+        "nomor": "144",
+        "nama": "PJU Eksisting Titik 144",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.504443,
+        "longitude": 116.054283
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.054283,
+          -8.504443
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-145",
+        "nomor": "145",
+        "nama": "PJU Eksisting Titik 145",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.504496,
+        "longitude": 116.053897
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.053897,
+          -8.504496
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-146",
+        "nomor": "146",
+        "nama": "PJU Eksisting Titik 146",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.504539,
+        "longitude": 116.053511
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.053511,
+          -8.504539
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-147",
+        "nomor": "147",
+        "nama": "PJU Eksisting Titik 147",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.504412,
+        "longitude": 116.05315
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.05315,
+          -8.504412
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-148",
+        "nomor": "148",
+        "nama": "PJU Eksisting Titik 148",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.504077,
+        "longitude": 116.052985
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.052985,
+          -8.504077
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-149",
+        "nomor": "149",
+        "nama": "PJU Eksisting Titik 149",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.5037,
+        "longitude": 116.052899
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.052899,
+          -8.5037
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-150",
+        "nomor": "150",
+        "nama": "PJU Eksisting Titik 150",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.503324,
+        "longitude": 116.052811
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.052811,
+          -8.503324
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-151",
+        "nomor": "151",
+        "nama": "PJU Eksisting Titik 151",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.502946,
+        "longitude": 116.052733
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.052733,
+          -8.502946
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-152",
+        "nomor": "152",
+        "nama": "PJU Eksisting Titik 152",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.502569,
+        "longitude": 116.052651
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.052651,
+          -8.502569
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-153",
+        "nomor": "153",
+        "nama": "PJU Eksisting Titik 153",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.502197,
+        "longitude": 116.052547
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.052547,
+          -8.502197
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-154",
+        "nomor": "154",
+        "nama": "PJU Eksisting Titik 154",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.501884,
+        "longitude": 116.052339
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.052339,
+          -8.501884
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-155",
+        "nomor": "155",
+        "nama": "PJU Eksisting Titik 155",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.501703,
+        "longitude": 116.051995
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.051995,
+          -8.501703
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-156",
+        "nomor": "156",
+        "nama": "PJU Eksisting Titik 156",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.501545,
+        "longitude": 116.051639
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.051639,
+          -8.501545
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-157",
+        "nomor": "157",
+        "nama": "PJU Eksisting Titik 157",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.501401,
+        "longitude": 116.051277
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.051277,
+          -8.501401
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-158",
+        "nomor": "158",
+        "nama": "PJU Eksisting Titik 158",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.501257,
+        "longitude": 116.050915
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.050915,
+          -8.501257
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-159",
+        "nomor": "159",
+        "nama": "PJU Eksisting Titik 159",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.501114,
+        "longitude": 116.050553
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.050553,
+          -8.501114
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-160",
+        "nomor": "160",
+        "nama": "PJU Eksisting Titik 160",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.500972,
+        "longitude": 116.05019
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.05019,
+          -8.500972
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-161",
+        "nomor": "161",
+        "nama": "PJU Eksisting Titik 161",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.500798,
+        "longitude": 116.049845
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.049845,
+          -8.500798
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-162",
+        "nomor": "162",
+        "nama": "PJU Eksisting Titik 162",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.500431,
+        "longitude": 116.049745
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.049745,
+          -8.500431
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-163",
+        "nomor": "163",
+        "nama": "PJU Eksisting Titik 163",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.500049,
+        "longitude": 116.04969
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.04969,
+          -8.500049
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-164",
+        "nomor": "164",
+        "nama": "PJU Eksisting Titik 164",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.499667,
+        "longitude": 116.049634
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.049634,
+          -8.499667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-165",
+        "nomor": "165",
+        "nama": "PJU Eksisting Titik 165",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.499286,
+        "longitude": 116.049568
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.049568,
+          -8.499286
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-166",
+        "nomor": "166",
+        "nama": "PJU Eksisting Titik 166",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.498906,
+        "longitude": 116.049502
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.049502,
+          -8.498906
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-167",
+        "nomor": "167",
+        "nama": "PJU Eksisting Titik 167",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.498528,
+        "longitude": 116.049428
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.049428,
+          -8.498528
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-168",
+        "nomor": "168",
+        "nama": "PJU Eksisting Titik 168",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.498155,
+        "longitude": 116.049327
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.049327,
+          -8.498155
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-169",
+        "nomor": "169",
+        "nama": "PJU Eksisting Titik 169",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.497802,
+        "longitude": 116.049178
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.049178,
+          -8.497802
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-170",
+        "nomor": "170",
+        "nama": "PJU Eksisting Titik 170",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.497497,
+        "longitude": 116.048938
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.048938,
+          -8.497497
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-171",
+        "nomor": "171",
+        "nama": "PJU Eksisting Titik 171",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.497199,
+        "longitude": 116.048692
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.048692,
+          -8.497199
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-172",
+        "nomor": "172",
+        "nama": "PJU Eksisting Titik 172",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.496895,
+        "longitude": 116.048452
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.048452,
+          -8.496895
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-173",
+        "nomor": "173",
+        "nama": "PJU Eksisting Titik 173",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.49659,
+        "longitude": 116.048212
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.048212,
+          -8.49659
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-174",
+        "nomor": "174",
+        "nama": "PJU Eksisting Titik 174",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.496295,
+        "longitude": 116.047961
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.047961,
+          -8.496295
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-175",
+        "nomor": "175",
+        "nama": "PJU Eksisting Titik 175",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.496089,
+        "longitude": 116.047649
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.047649,
+          -8.496089
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-176",
+        "nomor": "176",
+        "nama": "PJU Eksisting Titik 176",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.496136,
+        "longitude": 116.047263
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.047263,
+          -8.496136
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-177",
+        "nomor": "177",
+        "nama": "PJU Eksisting Titik 177",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.496214,
+        "longitude": 116.04688
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.04688,
+          -8.496214
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-178",
+        "nomor": "178",
+        "nama": "PJU Eksisting Titik 178",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.496292,
+        "longitude": 116.046499
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.046499,
+          -8.496292
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-179",
+        "nomor": "179",
+        "nama": "PJU Eksisting Titik 179",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.496372,
+        "longitude": 116.046117
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.046117,
+          -8.496372
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-180",
+        "nomor": "180",
+        "nama": "PJU Eksisting Titik 180",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.496466,
+        "longitude": 116.045739
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.045739,
+          -8.496466
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-181",
+        "nomor": "181",
+        "nama": "PJU Eksisting Titik 181",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.496466,
+        "longitude": 116.045353
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.045353,
+          -8.496466
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-182",
+        "nomor": "182",
+        "nama": "PJU Eksisting Titik 182",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.496243,
+        "longitude": 116.045041
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.045041,
+          -8.496243
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-183",
+        "nomor": "183",
+        "nama": "PJU Eksisting Titik 183",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.495923,
+        "longitude": 116.04483
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.04483,
+          -8.495923
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-184",
+        "nomor": "184",
+        "nama": "PJU Eksisting Titik 184",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.495542,
+        "longitude": 116.044807
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.044807,
+          -8.495542
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-185",
+        "nomor": "185",
+        "nama": "PJU Eksisting Titik 185",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.49516,
+        "longitude": 116.044862
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.044862,
+          -8.49516
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-186",
+        "nomor": "186",
+        "nama": "PJU Eksisting Titik 186",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.494776,
+        "longitude": 116.044903
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.044903,
+          -8.494776
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-187",
+        "nomor": "187",
+        "nama": "PJU Eksisting Titik 187",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.494438,
+        "longitude": 116.044767
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.044767,
+          -8.494438
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-188",
+        "nomor": "188",
+        "nama": "PJU Eksisting Titik 188",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.494231,
+        "longitude": 116.04444
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.04444,
+          -8.494231
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-189",
+        "nomor": "189",
+        "nama": "PJU Eksisting Titik 189",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.494114,
+        "longitude": 116.044068
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.044068,
+          -8.494114
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-190",
+        "nomor": "190",
+        "nama": "PJU Eksisting Titik 190",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.494006,
+        "longitude": 116.043694
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.043694,
+          -8.494006
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-191",
+        "nomor": "191",
+        "nama": "PJU Eksisting Titik 191",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.493895,
+        "longitude": 116.04332
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.04332,
+          -8.493895
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-192",
+        "nomor": "192",
+        "nama": "PJU Eksisting Titik 192",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.493947,
+        "longitude": 116.042942
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.042942,
+          -8.493947
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-193",
+        "nomor": "193",
+        "nama": "PJU Eksisting Titik 193",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.494102,
+        "longitude": 116.042585
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.042585,
+          -8.494102
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-194",
+        "nomor": "194",
+        "nama": "PJU Eksisting Titik 194",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.494305,
+        "longitude": 116.042253
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.042253,
+          -8.494305
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-195",
+        "nomor": "195",
+        "nama": "PJU Eksisting Titik 195",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.494508,
+        "longitude": 116.041922
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.041922,
+          -8.494508
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-eks-196",
+        "nomor": "196",
+        "nama": "PJU Eksisting Titik 196",
+        "status": "Eksisting 2025",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Tiang / Stang (Pemasangan 2025)",
+        "estimasi_indikatif": true,
+        "latitude": -8.494749,
+        "longitude": 116.041618
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.041618,
+          -8.494749
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-1",
+        "nomor": "R-01",
+        "nama": "Usulan PJU Baru #1",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.504565,
+        "longitude": 116.054446
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.054446,
+          -8.504565
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-2",
+        "nomor": "R-02",
+        "nama": "Usulan PJU Baru #2",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.504451,
+        "longitude": 116.05435
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.05435,
+          -8.504451
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-3",
+        "nomor": "R-03",
+        "nama": "Usulan PJU Baru #3",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.504472,
+        "longitude": 116.054029
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.054029,
+          -8.504472
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-4",
+        "nomor": "R-04",
+        "nama": "Usulan PJU Baru #4",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.504525,
+        "longitude": 116.053711
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.053711,
+          -8.504525
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-5",
+        "nomor": "R-05",
+        "nama": "Usulan PJU Baru #5",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.504525,
+        "longitude": 116.05339
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.05339,
+          -8.504525
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-6",
+        "nomor": "R-06",
+        "nama": "Usulan PJU Baru #6",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.504382,
+        "longitude": 116.053104
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.053104,
+          -8.504382
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-7",
+        "nomor": "R-07",
+        "nama": "Usulan PJU Baru #7",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.504088,
+        "longitude": 116.052988
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.052988,
+          -8.504088
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-8",
+        "nomor": "R-08",
+        "nama": "Usulan PJU Baru #8",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.503777,
+        "longitude": 116.052917
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.052917,
+          -8.503777
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-9",
+        "nomor": "R-09",
+        "nama": "Usulan PJU Baru #9",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.503465,
+        "longitude": 116.052844
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.052844,
+          -8.503465
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-10",
+        "nomor": "R-10",
+        "nama": "Usulan PJU Baru #10",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.503153,
+        "longitude": 116.052776
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.052776,
+          -8.503153
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-11",
+        "nomor": "R-11",
+        "nama": "Usulan PJU Baru #11",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.50284,
+        "longitude": 116.05271
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.05271,
+          -8.50284
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-12",
+        "nomor": "R-12",
+        "nama": "Usulan PJU Baru #12",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.502528,
+        "longitude": 116.052642
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.052642,
+          -8.502528
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-13",
+        "nomor": "R-13",
+        "nama": "Usulan PJU Baru #13",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.50222,
+        "longitude": 116.052555
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.052555,
+          -8.50222
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-14",
+        "nomor": "R-14",
+        "nama": "Usulan PJU Baru #14",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.501939,
+        "longitude": 116.052411
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.052411,
+          -8.501939
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-15",
+        "nomor": "R-15",
+        "nama": "Usulan PJU Baru #15",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.501769,
+        "longitude": 116.052139
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.052139,
+          -8.501769
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-16",
+        "nomor": "R-16",
+        "nama": "Usulan PJU Baru #16",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.501634,
+        "longitude": 116.051846
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.051846,
+          -8.501634
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-17",
+        "nomor": "R-17",
+        "nama": "Usulan PJU Baru #17",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.501509,
+        "longitude": 116.051549
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.051549,
+          -8.501509
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-18",
+        "nomor": "R-18",
+        "nama": "Usulan PJU Baru #18",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.50139,
+        "longitude": 116.051249
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.051249,
+          -8.50139
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-19",
+        "nomor": "R-19",
+        "nama": "Usulan PJU Baru #19",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.50127,
+        "longitude": 116.050949
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.050949,
+          -8.50127
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-20",
+        "nomor": "R-20",
+        "nama": "Usulan PJU Baru #20",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.501152,
+        "longitude": 116.050649
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.050649,
+          -8.501152
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-21",
+        "nomor": "R-21",
+        "nama": "Usulan PJU Baru #21",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.501034,
+        "longitude": 116.050349
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.050349,
+          -8.501034
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-22",
+        "nomor": "R-22",
+        "nama": "Usulan PJU Baru #22",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.500916,
+        "longitude": 116.050048
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.050048,
+          -8.500916
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-23",
+        "nomor": "R-23",
+        "nama": "Usulan PJU Baru #23",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.500726,
+        "longitude": 116.049802
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.049802,
+          -8.500726
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-24",
+        "nomor": "R-24",
+        "nama": "Usulan PJU Baru #24",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.500413,
+        "longitude": 116.049742
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.049742,
+          -8.500413
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-25",
+        "nomor": "R-25",
+        "nama": "Usulan PJU Baru #25",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.500096,
+        "longitude": 116.049696
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.049696,
+          -8.500096
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-26",
+        "nomor": "R-26",
+        "nama": "Usulan PJU Baru #26",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.49978,
+        "longitude": 116.049651
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.049651,
+          -8.49978
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-27",
+        "nomor": "R-27",
+        "nama": "Usulan PJU Baru #27",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.499465,
+        "longitude": 116.049599
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.049599,
+          -8.499465
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-28",
+        "nomor": "R-28",
+        "nama": "Usulan PJU Baru #28",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.49915,
+        "longitude": 116.049545
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.049545,
+          -8.49915
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-29",
+        "nomor": "R-29",
+        "nama": "Usulan PJU Baru #29",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.498835,
+        "longitude": 116.04949
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.04949,
+          -8.498835
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-30",
+        "nomor": "R-30",
+        "nama": "Usulan PJU Baru #30",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.498522,
+        "longitude": 116.049426
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.049426,
+          -8.498522
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-31",
+        "nomor": "R-31",
+        "nama": "Usulan PJU Baru #31",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.498213,
+        "longitude": 116.049344
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.049344,
+          -8.498213
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-32",
+        "nomor": "R-32",
+        "nama": "Usulan PJU Baru #32",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.497908,
+        "longitude": 116.049247
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.049247,
+          -8.497908
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-33",
+        "nomor": "R-33",
+        "nama": "Usulan PJU Baru #33",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.497648,
+        "longitude": 116.049061
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.049061,
+          -8.497648
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-34",
+        "nomor": "R-34",
+        "nama": "Usulan PJU Baru #34",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.4974,
+        "longitude": 116.048857
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.048857,
+          -8.4974
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-35",
+        "nomor": "R-35",
+        "nama": "Usulan PJU Baru #35",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.497151,
+        "longitude": 116.048654
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.048654,
+          -8.497151
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-36",
+        "nomor": "R-36",
+        "nama": "Usulan PJU Baru #36",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.496899,
+        "longitude": 116.048455
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.048455,
+          -8.496899
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-37",
+        "nomor": "R-37",
+        "nama": "Usulan PJU Baru #37",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.496647,
+        "longitude": 116.048257
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.048257,
+          -8.496647
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-38",
+        "nomor": "R-38",
+        "nama": "Usulan PJU Baru #38",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.496398,
+        "longitude": 116.048054
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.048054,
+          -8.496398
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-39",
+        "nomor": "R-39",
+        "nama": "Usulan PJU Baru #39",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.496162,
+        "longitude": 116.047838
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.047838,
+          -8.496162
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-40",
+        "nomor": "R-40",
+        "nama": "Usulan PJU Baru #40",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.496093,
+        "longitude": 116.047533
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.047533,
+          -8.496093
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-41",
+        "nomor": "R-41",
+        "nama": "Usulan PJU Baru #41",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.496145,
+        "longitude": 116.047215
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.047215,
+          -8.496145
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-42",
+        "nomor": "R-42",
+        "nama": "Usulan PJU Baru #42",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.49621,
+        "longitude": 116.046898
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.046898,
+          -8.49621
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-43",
+        "nomor": "R-43",
+        "nama": "Usulan PJU Baru #43",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.496275,
+        "longitude": 116.046582
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.046582,
+          -8.496275
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-44",
+        "nomor": "R-44",
+        "nama": "Usulan PJU Baru #44",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.49634,
+        "longitude": 116.046266
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.046266,
+          -8.49634
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-45",
+        "nomor": "R-45",
+        "nama": "Usulan PJU Baru #45",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.496412,
+        "longitude": 116.045951
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.045951,
+          -8.496412
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-46",
+        "nomor": "R-46",
+        "nama": "Usulan PJU Baru #46",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.496482,
+        "longitude": 116.045636
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.045636,
+          -8.496482
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-47",
+        "nomor": "R-47",
+        "nama": "Usulan PJU Baru #47",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.496455,
+        "longitude": 116.045318
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.045318,
+          -8.496455
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-48",
+        "nomor": "R-48",
+        "nama": "Usulan PJU Baru #48",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.496265,
+        "longitude": 116.045062
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.045062,
+          -8.496265
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-49",
+        "nomor": "R-49",
+        "nama": "Usulan PJU Baru #49",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.496011,
+        "longitude": 116.044869
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.044869,
+          -8.496011
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-50",
+        "nomor": "R-50",
+        "nama": "Usulan PJU Baru #50",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.495704,
+        "longitude": 116.044795
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.044795,
+          -8.495704
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-51",
+        "nomor": "R-51",
+        "nama": "Usulan PJU Baru #51",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.495386,
+        "longitude": 116.044828
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.044828,
+          -8.495386
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-52",
+        "nomor": "R-52",
+        "nama": "Usulan PJU Baru #52",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.49507,
+        "longitude": 116.044876
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.044876,
+          -8.49507
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-53",
+        "nomor": "R-53",
+        "nama": "Usulan PJU Baru #53",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.494752,
+        "longitude": 116.044904
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.044904,
+          -8.494752
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-54",
+        "nomor": "R-54",
+        "nama": "Usulan PJU Baru #54",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.494464,
+        "longitude": 116.0448
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.0448,
+          -8.494464
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-55",
+        "nomor": "R-55",
+        "nama": "Usulan PJU Baru #55",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.494281,
+        "longitude": 116.044537
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.044537,
+          -8.494281
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-56",
+        "nomor": "R-56",
+        "nama": "Usulan PJU Baru #56",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.494159,
+        "longitude": 116.044239
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.044239,
+          -8.494159
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-57",
+        "nomor": "R-57",
+        "nama": "Usulan PJU Baru #57",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.494077,
+        "longitude": 116.043927
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.043927,
+          -8.494077
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-58",
+        "nomor": "R-58",
+        "nama": "Usulan PJU Baru #58",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.493982,
+        "longitude": 116.043618
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.043618,
+          -8.493982
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-59",
+        "nomor": "R-59",
+        "nama": "Usulan PJU Baru #59",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.493893,
+        "longitude": 116.043308
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.043308,
+          -8.493893
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-60",
+        "nomor": "R-60",
+        "nama": "Usulan PJU Baru #60",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.493926,
+        "longitude": 116.042993
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.042993,
+          -8.493926
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-61",
+        "nomor": "R-61",
+        "nama": "Usulan PJU Baru #61",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.49405,
+        "longitude": 116.042695
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.042695,
+          -8.49405
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-62",
+        "nomor": "R-62",
+        "nama": "Usulan PJU Baru #62",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.494207,
+        "longitude": 116.042414
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.042414,
+          -8.494207
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-63",
+        "nomor": "R-63",
+        "nama": "Usulan PJU Baru #63",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.494375,
+        "longitude": 116.04214
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.04214,
+          -8.494375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-64",
+        "nomor": "R-64",
+        "nama": "Usulan PJU Baru #64",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.494544,
+        "longitude": 116.041865
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.041865,
+          -8.494544
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pju-baru-65",
+        "nomor": "R-65",
+        "nama": "Usulan PJU Baru #65",
+        "status": "Usulan Baru",
+        "koridor": "Alberto - Tanjakan Senggigi View (2,274 km)",
+        "kecamatan": "Batulayar",
+        "desa": "Senggigi",
+        "spesifikasi": "Pondasi 40x40x100 K250 · Tiang GIP 9 m · Lampu 120 W (jarak 35 m)",
+        "estimasi_indikatif": true,
+        "latitude": -8.494749,
+        "longitude": 116.041618
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.041618,
+          -8.494749
+        ]
+      }
+    }
+  ]
+}
