@@ -401,18 +401,20 @@ const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVe
 
                             const isPersiapan = feature?.properties?.STATUS_DESA === 'Desa Persiapan';
                             return {
-                                color: vizMode === 'budget' ? 'white' : (isPersiapan ? '#9333ea' : '#f97316'),
-                                weight: isPersiapan && vizMode === 'default' ? 2.5 : weight,
-                                dashArray: isPersiapan && vizMode === 'default' ? '5, 4' : undefined,
-                                opacity: 0.85,
-                                fillColor: isPersiapan && vizMode === 'default' ? '#a855f7' : fillColor,
-                                fillOpacity: isPersiapan && vizMode === 'default' ? 0.16 : fillOpacity
+                                color: vizMode === 'budget' ? 'white' : (isPersiapan ? '#c026d3' : '#f97316'),
+                                weight: isPersiapan && vizMode === 'default' ? 2.8 : weight,
+                                dashArray: isPersiapan && vizMode === 'default' ? '6, 4' : undefined,
+                                opacity: isPersiapan ? 0.95 : 0.85,
+                                fillColor: isPersiapan && vizMode === 'default' ? '#d946ef' : fillColor,
+                                fillOpacity: isPersiapan && vizMode === 'default' ? 0.28 : fillOpacity
                             };
                         }}
                         onEachFeature={(feature, layer) => {
                             if (feature.properties && feature.properties.DESA) {
                                 const desaNameStr = feature.properties.DESA;
                                 const isPersiapan = feature.properties.STATUS_DESA === 'Desa Persiapan';
+                                const cleanDesaName = desaNameStr.replace(/^(desa\s+)?persiapan\s+/i, '').trim();
+                                const displayDesaTitle = isPersiapan ? `Desa Persiapan ${cleanDesaName}` : `Desa ${desaNameStr}`;
                                 const luasKm2 = feature.properties.LUAS_KM2;
                                 const luasHa = feature.properties.LUAS_HA;
                                 const normalized = normalizeName(desaNameStr);
@@ -424,10 +426,10 @@ const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVe
                                 const realisasiSum = villageProjects.reduce((s, p) => s + (p.realisasiAnggaran || 0), 0);
 
                                 layer.bindPopup(`
-                                    <div class="p-1 min-w-[205px]">
+                                    <div class="p-1 min-w-[215px]">
                                         <div class="flex items-center justify-between gap-2 border-b pb-1 mb-2">
-                                            <h4 class="font-bold text-lobar-blue text-sm">${isPersiapan ? '' : 'Desa '}${feature.properties.DESA}</h4>
-                                            ${isPersiapan ? '<span class="px-1.5 py-0.5 rounded text-[8px] font-bold bg-purple-100 text-purple-700 border border-purple-200 uppercase whitespace-nowrap">Persiapan</span>' : ''}
+                                            <h4 class="font-bold ${isPersiapan ? 'text-fuchsia-700' : 'text-lobar-blue'} text-sm">${displayDesaTitle}</h4>
+                                            ${isPersiapan ? '<span class="px-1.5 py-0.5 rounded text-[8px] font-bold bg-fuchsia-100 text-fuchsia-700 border border-fuchsia-200 uppercase whitespace-nowrap">Persiapan</span>' : ''}
                                         </div>
                                         <div class="space-y-1.5">
                                             <div class="flex justify-between items-center gap-4">
@@ -487,20 +489,21 @@ const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVe
                                     </div>
                                 `);
                             }
+                            const isPersiapanHover = feature?.properties?.STATUS_DESA === 'Desa Persiapan';
                             layer.on({
                                 mouseover: (e) => {
                                     const l = e.target;
                                     // Jika sedang dalam mode visualisasi (bukan default), pertahankan opacity tinggi
                                     l.setStyle({ 
-                                        fillOpacity: vizMode !== 'default' ? 0.9 : 0.3, 
-                                        weight: 3 
+                                        fillOpacity: vizMode !== 'default' ? 0.9 : (isPersiapanHover ? 0.45 : 0.3), 
+                                        weight: isPersiapanHover ? 3.5 : 3 
                                     });
                                 },
                                 mouseout: (e) => {
                                     const l = e.target;
                                     l.setStyle({ 
-                                        fillOpacity: vizMode !== 'default' ? 0.7 : 0.1, 
-                                        weight: vizMode !== 'default' ? 1 : 2 
+                                        fillOpacity: vizMode !== 'default' ? 0.7 : (isPersiapanHover ? 0.28 : 0.1), 
+                                        weight: vizMode !== 'default' ? 1 : (isPersiapanHover ? 2.8 : 2) 
                                     });
                                 }
                             });
@@ -734,6 +737,22 @@ const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVe
                         Kepadatan
                     </button>
                 </div>
+
+                {showBatasDesa && vizMode === 'default' && (
+                    <div className="mt-1 pt-2 border-t border-slate-200">
+                        <span className="text-[9px] font-bold text-slate-500 uppercase block mb-1">Batas Wilayah (133)</span>
+                        <div className="space-y-1 text-[9px] text-slate-600">
+                            <div className="flex items-center gap-1.5">
+                                <span className="w-3 h-2.5 rounded-sm bg-orange-500/20 border-2 border-orange-500 shrink-0"></span>
+                                <span>Desa Definitif (122)</span>
+                            </div>
+                            <div className="flex items-center gap-1.5">
+                                <span className="w-3 h-2.5 rounded-sm bg-fuchsia-500/30 border-2 border-dashed border-fuchsia-600 shrink-0"></span>
+                                <span>Desa Persiapan (11)</span>
+                            </div>
+                        </div>
+                    </div>
+                )}
 
                 {showTitikBatas && (
                     <div className="mt-1 pt-2 border-t border-slate-200">

@@ -388,6 +388,7 @@ const MapPrintModal: React.FC<MapPrintModalProps> = ({
 
         if (printVizMode === 'default') {
             if (isTargetDesa) return '#a3e635'; // Hijau stabilo terang untuk desa fokus
+            if (feature.properties?.STATUS_DESA === 'Desa Persiapan') return '#e879f9'; // Warna berbeda (magenta) untuk 11 Desa Persiapan
             return KECAMATAN_COLORS[kecStr] || '#cbd5e1';
         }
 
@@ -1534,19 +1535,24 @@ const MapPrintModal: React.FC<MapPrintModalProps> = ({
                                             (selectedKec === 'ALL' || k === selectedKec) &&
                                             (selectedDesa === 'ALL' || isTargetDesa);
 
+                                        const isPersiapan = f.properties?.STATUS_DESA === 'Desa Persiapan';
                                         const strokeColor = isTargetDesa
                                             ? '#ff6b00'
-                                            : isTarget && (selectedKec !== 'ALL' || basemap !== 'none')
-                                                ? '#ff7b00'
-                                                : '#64748b';
+                                            : isPersiapan && isTarget
+                                                ? '#c026d3'
+                                                : isTarget && (selectedKec !== 'ALL' || basemap !== 'none')
+                                                    ? '#ff7b00'
+                                                    : '#64748b';
 
                                         const strokeW = isTargetDesa
                                             ? 3.0
-                                            : isTarget && selectedKec !== 'ALL'
-                                                ? 1.5
-                                                : isTarget
-                                                    ? 1.0
-                                                    : 0.55;
+                                            : isPersiapan && isTarget
+                                                ? 1.8
+                                                : isTarget && selectedKec !== 'ALL'
+                                                    ? 1.5
+                                                    : isTarget
+                                                        ? 1.0
+                                                        : 0.55;
 
                                         return (
                                             <path
@@ -1556,10 +1562,11 @@ const MapPrintModal: React.FC<MapPrintModalProps> = ({
                                                 fillOpacity={
                                                     basemap === 'none'
                                                         ? isTarget ? 0.88 : 0.35
-                                                        : isTargetDesa ? 0.38 : isTarget ? 0.24 : 0.04
+                                                        : isTargetDesa ? 0.38 : isPersiapan && isTarget ? 0.32 : isTarget ? 0.24 : 0.04
                                                 }
                                                 stroke={strokeColor}
                                                 strokeWidth={strokeW}
+                                                strokeDasharray={isPersiapan && !isTargetDesa ? '4,2' : undefined}
                                             />
                                         );
                                     })}
@@ -1710,12 +1717,14 @@ const MapPrintModal: React.FC<MapPrintModalProps> = ({
                                                       textAnchor="middle"
                                                       fontSize="8.5"
                                                       fontWeight="700"
-                                                      fill="#0f172a"
+                                                      fill={f.properties?.STATUS_DESA === 'Desa Persiapan' ? '#86198f' : '#0f172a'}
                                                       stroke="#ffffff"
                                                       strokeWidth="2"
                                                       paintOrder="stroke"
                                                   >
-                                                      {f.properties?.DESA}
+                                                      {f.properties?.STATUS_DESA === 'Desa Persiapan'
+                                                          ? `Desa Persiapan ${String(f.properties?.DESA || '').replace(/^(desa\s+)?persiapan\s+/i, '').trim()}`
+                                                          : f.properties?.DESA}
                                                   </text>
                                               );
                                           }))}
