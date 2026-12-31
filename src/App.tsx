@@ -1,8 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react'
 import MainLayout from './components/Layout/MainLayout'
 import MapContainer from './components/Map/MapContainer'
-import SarprasPendidikanMap from './components/Map/SarprasPendidikanMap'
-import InfrastrukturJalanMap from './components/Map/InfrastrukturJalanMap'
 import DataDesa from './components/DataDesa/DataDesa'
 import { getProjectService } from './services/projectService'
 import { Database, HardDrive } from 'lucide-react'
@@ -26,6 +24,7 @@ const App = () => {
     });
     
     const [activePage, setActivePage] = useState('Dashboard Interaktif');
+    const [mapLayerPreset, setMapLayerPreset] = useState<'default' | 'sarpras' | 'infrastruktur'>('default');
     const [selectedProject, setSelectedProject] = useState<ProjectData | null>(null);
     const [selectedVersion, setSelectedVersion] = useState<string>('Default');
     const [availableVersions, setAvailableVersions] = useState<string[]>(['Default']);
@@ -204,8 +203,26 @@ const App = () => {
         setStep('login');
     };
 
+    const handleNavigatePage = (page: string) => {
+        if (page === 'Peta Sarpras Pendidikan') {
+            setMapLayerPreset('sarpras');
+            setActivePage('Peta Interaktif');
+            return;
+        }
+        if (page === 'Peta Infrastruktur Jalan') {
+            setMapLayerPreset('infrastruktur');
+            setActivePage('Peta Interaktif');
+            return;
+        }
+        if (page === 'Peta Interaktif') {
+            setMapLayerPreset('default');
+        }
+        setActivePage(page);
+    };
+
     const handleViewMap = (project: ProjectData) => {
         setSelectedProject(project);
+        setMapLayerPreset('default');
         setActivePage('Peta Interaktif');
     };
 
@@ -220,7 +237,7 @@ const App = () => {
     return (
         <MainLayout
             activePage={activePage}
-            setActivePage={setActivePage}
+            setActivePage={handleNavigatePage}
             selectedVersion={selectedVersion}
             availableVersions={availableVersions}
             setSelectedVersion={setSelectedVersion}
@@ -237,14 +254,9 @@ const App = () => {
                     selectedVersion={selectedVersion} 
                     filterYear={filterYear} 
                     dataSourceMode={dataSourceMode} 
-                    globalData={globalData} 
+                    globalData={globalData}
+                    initialLayerPreset={mapLayerPreset}
                 />
-            )}
-            {activePage === 'Peta Sarpras Pendidikan' && (
-                <SarprasPendidikanMap />
-            )}
-            {activePage === 'Peta Infrastruktur Jalan' && (
-                <InfrastrukturJalanMap />
             )}
             {activePage === 'Data Desa' && (
                 <DataDesa
@@ -270,7 +282,7 @@ const App = () => {
                     globalData={globalData} 
                     isGlobalLoading={isGlobalLoading}
                     availableVersions={availableVersions}
-                    onNavigatePage={setActivePage}
+                    onNavigatePage={handleNavigatePage}
                     onViewMap={handleViewMap}
                 />
             )}
@@ -281,7 +293,7 @@ const App = () => {
                     selectedVersion={selectedVersion}
                     dataSourceMode={dataSourceMode}
                     setDataSourceMode={setDataSourceMode}
-                    onNavigatePage={setActivePage}
+                    onNavigatePage={handleNavigatePage}
                 />
             )}
         </MainLayout>

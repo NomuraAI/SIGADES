@@ -78,7 +78,7 @@ const AdminPage: React.FC<AdminPageProps> = ({
         {
             name: 'Batas Administrasi Desa',
             file: '/batas_desa.json',
-            count: '122 Desa',
+            count: '133 Desa (122 Definitif + 11 Persiapan)',
             type: 'Polygon / MultiPolygon',
             page: 'Peta Interaktif',
             icon: <MapIcon size={18} className="text-orange-600" />,

@@ -1,5 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Map as MapIcon, User as UserIcon, Database, ChevronDown, GraduationCap, Route } from 'lucide-react';
+import React from 'react';
+import { User as UserIcon, Database } from 'lucide-react';
 import { User } from '../../types';
 import WeatherInfo from './WeatherInfo';
 
@@ -30,48 +30,9 @@ const Header: React.FC<HeaderProps> = ({
     dataSourceMode,
     setDataSourceMode
 }) => {
-    const [isMapMenuOpen, setIsMapMenuOpen] = useState(false);
-    const mapMenuRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        const handleClickOutside = (event: MouseEvent) => {
-            if (mapMenuRef.current && !mapMenuRef.current.contains(event.target as Node)) {
-                setIsMapMenuOpen(false);
-            }
-        };
-        document.addEventListener('mousedown', handleClickOutside);
-        return () => document.removeEventListener('mousedown', handleClickOutside);
-    }, []);
-
-    const isMapPageActive =
-        activePage === 'Peta Interaktif' ||
-        activePage === 'Peta Sarpras Pendidikan' ||
-        activePage === 'Peta Infrastruktur Jalan';
-
-    const mapSubMenus = [
-        {
-            id: 'Peta Interaktif',
-            label: 'Peta Utama',
-            desc: 'Peta Proyek, Anggaran & Analisis Desa',
-            icon: <MapIcon size={15} className="text-sky-400" />
-        },
-        {
-            id: 'Peta Sarpras Pendidikan',
-            label: 'Peta Sarpras Pendidikan',
-            desc: 'Sebaran TKN, SDN & SMPN Lombok Barat',
-            icon: <GraduationCap size={15} className="text-amber-400" />
-        },
-        {
-            id: 'Peta Infrastruktur Jalan',
-            label: 'Peta Infrastruktur Jalan',
-            desc: 'Jaringan & Kondisi Jalan Kabupaten Lobar',
-            icon: <Route size={15} className="text-emerald-400" />
-        }
-    ];
-
     const menuItems = [
         { id: 'Dashboard Interaktif', label: 'Dashboard', roles: ['admin', 'user', 'viewer'] },
-        { id: 'Peta Interaktif', label: 'Peta', roles: ['admin', 'user', 'viewer'], hasSubmenu: true },
+        { id: 'Peta Interaktif', label: 'Peta', roles: ['admin', 'user', 'viewer'] },
         { id: 'Data Desa', label: 'Data Desa', roles: ['admin', 'user', 'viewer'] },
         { id: 'Pengaturan', label: 'Admin', roles: ['admin'] },
     ].filter(item => item.roles.includes(user?.role || 'viewer'));
@@ -102,64 +63,13 @@ const Header: React.FC<HeaderProps> = ({
                     {/* Main Navigation - Desktop */}
                     <div className="hidden lg:flex items-center bg-white/10 rounded-full p-1 border border-white/10">
                         {menuItems.map(item => (
-                            item.hasSubmenu ? (
-                                <div key={item.id} className="relative" ref={mapMenuRef}>
-                                    <button
-                                        onClick={() => setIsMapMenuOpen(prev => !prev)}
-                                        className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 ${isMapPageActive ? 'bg-yellow-400 text-slate-900 shadow-sm' : 'text-slate-300 hover:text-white hover:bg-white/20'}`}
-                                    >
-                                        <span>
-                                            {activePage === 'Peta Sarpras Pendidikan'
-                                                ? 'Peta · Sarpras Pendidikan'
-                                                : activePage === 'Peta Infrastruktur Jalan'
-                                                    ? 'Peta · Infrastruktur Jalan'
-                                                    : item.label}
-                                        </span>
-                                        <ChevronDown size={14} className={`transition-transform duration-200 ${isMapMenuOpen ? 'rotate-180' : ''}`} />
-                                    </button>
-
-                                    {isMapMenuOpen && (
-                                        <div className="absolute left-0 mt-2 w-72 rounded-2xl bg-[#002347] border border-white/15 shadow-2xl p-1.5 z-50">
-                                            {mapSubMenus.map(sub => {
-                                                const isActive = activePage === sub.id;
-                                                return (
-                                                    <button
-                                                        key={sub.id}
-                                                        onClick={() => {
-                                                            setActivePage(sub.id);
-                                                            setIsMapMenuOpen(false);
-                                                        }}
-                                                        className={`w-full flex items-start gap-3 px-3 py-2.5 rounded-xl text-left transition-all ${isActive ? 'bg-yellow-400/15 border border-yellow-400/40' : 'hover:bg-white/10 border border-transparent'}`}
-                                                    >
-                                                        <div className="mt-0.5 p-1.5 rounded-lg bg-white/10 shrink-0">
-                                                            {sub.icon}
-                                                        </div>
-                                                        <div>
-                                                            <div className={`text-xs font-bold ${isActive ? 'text-yellow-300' : 'text-white'}`}>
-                                                                {sub.label}
-                                                            </div>
-                                                            <div className="text-[10px] text-slate-300 leading-snug mt-0.5">
-                                                                {sub.desc}
-                                                            </div>
-                                                        </div>
-                                                    </button>
-                                                );
-                                            })}
-                                        </div>
-                                    )}
-                                </div>
-                            ) : (
-                                <button
-                                    key={item.id}
-                                    onClick={() => {
-                                        setActivePage(item.id);
-                                        setIsMapMenuOpen(false);
-                                    }}
-                                    className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 ${activePage === item.id ? 'bg-yellow-400 text-slate-900 shadow-sm' : 'text-slate-300 hover:text-white hover:bg-white/20'}`}
-                                >
-                                    {item.label}
-                                </button>
-                            )
+                            <button
+                                key={item.id}
+                                onClick={() => setActivePage(item.id)}
+                                className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 ${activePage === item.id ? 'bg-yellow-400 text-slate-900 shadow-sm' : 'text-slate-300 hover:text-white hover:bg-white/20'}`}
+                            >
+                                {item.label}
+                            </button>
                         ))}
                     </div>
                 </div>
@@ -225,36 +135,13 @@ const Header: React.FC<HeaderProps> = ({
             {/* Main Navigation - Mobile */}
             <div className="lg:hidden w-full overflow-x-auto flex items-center gap-2 px-3 pb-3 custom-scrollbar">
                 {menuItems.map(item => (
-                    item.hasSubmenu ? (
-                        <React.Fragment key={item.id}>
-                            <button
-                                onClick={() => setActivePage('Peta Interaktif')}
-                                className={`whitespace-nowrap px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-sm ${activePage === 'Peta Interaktif' ? 'bg-yellow-400 text-slate-900' : 'bg-white/10 text-white hover:bg-white/20'}`}
-                            >
-                                Peta Utama
-                            </button>
-                            <button
-                                onClick={() => setActivePage('Peta Sarpras Pendidikan')}
-                                className={`whitespace-nowrap px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-sm ${activePage === 'Peta Sarpras Pendidikan' ? 'bg-yellow-400 text-slate-900' : 'bg-white/10 text-white hover:bg-white/20'}`}
-                            >
-                                Peta Sarpras Pendidikan
-                            </button>
-                            <button
-                                onClick={() => setActivePage('Peta Infrastruktur Jalan')}
-                                className={`whitespace-nowrap px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-sm ${activePage === 'Peta Infrastruktur Jalan' ? 'bg-yellow-400 text-slate-900' : 'bg-white/10 text-white hover:bg-white/20'}`}
-                            >
-                                Peta Infrastruktur Jalan
-                            </button>
-                        </React.Fragment>
-                    ) : (
-                        <button
-                            key={item.id}
-                            onClick={() => setActivePage(item.id)}
-                            className={`whitespace-nowrap px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-sm ${activePage === item.id ? 'bg-yellow-400 text-slate-900' : 'bg-white/10 text-white hover:bg-white/20'}`}
-                        >
-                            {item.label}
-                        </button>
-                    )
+                    <button
+                        key={item.id}
+                        onClick={() => setActivePage(item.id)}
+                        className={`whitespace-nowrap px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-sm ${activePage === item.id ? 'bg-yellow-400 text-slate-900' : 'bg-white/10 text-white hover:bg-white/20'}`}
+                    >
+                        {item.label}
+                    </button>
                 ))}
             </div>
         </header>

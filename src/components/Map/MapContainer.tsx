@@ -1,8 +1,8 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { MapContainer as LMapContainer, TileLayer, ZoomControl, Marker, Popup, Circle, useMap, GeoJSON } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
-import { Map as MapIcon, Satellite, Mountain, Navigation, Loader2, Layers, Globe, Printer, Crosshair, LayoutGrid } from 'lucide-react';
+import { Map as MapIcon, Satellite, Mountain, Navigation, Loader2, Layers, Globe, Printer, Crosshair, LayoutGrid, GraduationCap, Route, Lightbulb, ChevronLeft, SlidersHorizontal, Search, MapPin, X } from 'lucide-react';
 import SearchControl from './SearchControl';
 import ProjectMarkers from './ProjectMarkers';
 import MapPrintModal from './MapPrintModal';
@@ -35,6 +35,7 @@ interface MapContainerProps {
     filterYear: string;
     dataSourceMode?: 'supabase' | 'local';
     globalData: ProjectData[];
+    initialLayerPreset?: 'default' | 'sarpras' | 'infrastruktur';
 }
 
 const SearchSyncHandler = ({ onSearchComplete, permanentProjects }: { onSearchComplete: (location: any, projects: ProjectData[]) => void, permanentProjects: ProjectData[] }) => {
@@ -84,7 +85,7 @@ const MapFocusHandler = ({ target }: { target: { lat: number; lng: number } | nu
     return null;
 };
 
-const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVersion, filterYear, dataSourceMode = 'supabase', globalData }) => {
+const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVersion, filterYear, dataSourceMode = 'supabase', globalData, initialLayerPreset = 'default' }) => {
 
     const [activeLayer, setActiveLayer] = useState<'streets' | 'satellite' | 'terrain' | 'google_streets' | 'google_hybrid'>('streets');
     const [vizMode, setVizMode] = useState<'default' | 'stunting' | 'poverty' | 'priority' | 'kepadatan' | 'budget'>('default');
@@ -104,6 +105,30 @@ const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVe
     const [showBatasKecamatan, setShowBatasKecamatan] = useState(true);
     const [titikBatasData, setTitikBatasData] = useState<any>(null);
     const [showTitikBatas, setShowTitikBatas] = useState(false);
+
+    // Unified Overlay Layer States (Proyek, Sarpras Pendidikan, Infrastruktur Jalan & PJU)
+    const [showProjects, setShowProjects] = useState(true);
+    const [tknData, setTknData] = useState<any[]>([]);
+    const [sdnData, setSdnData] = useState<any[]>([]);
+    const [smpnData, setSmpnData] = useState<any[]>([]);
+    const [jalanData, setJalanData] = useState<any[]>([]);
+    const [pjuData, setPjuData] = useState<any[]>([]);
+
+    const [showTkn, setShowTkn] = useState(initialLayerPreset === 'sarpras');
+    const [showSdn, setShowSdn] = useState(initialLayerPreset === 'sarpras');
+    const [showSmpn, setShowSmpn] = useState(initialLayerPreset === 'sarpras');
+    const [showJalanMantap, setShowJalanMantap] = useState(initialLayerPreset === 'infrastruktur');
+    const [showJalanTidakMantap, setShowJalanTidakMantap] = useState(initialLayerPreset === 'infrastruktur');
+    const [showJalanBelumTerdata, setShowJalanBelumTerdata] = useState(initialLayerPreset === 'infrastruktur');
+    const [showPjuEksisting, setShowPjuEksisting] = useState(false);
+    const [showPjuBaru, setShowPjuBaru] = useState(false);
+
+    const [isLayerPanelOpen, setIsLayerPanelOpen] = useState<boolean>(() =>
+        typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+    );
+    const [overlayKecFilter, setOverlayKecFilter] = useState<string>('ALL');
+    const [overlaySearch, setOverlaySearch] = useState<string>('');
+
     const [isPrintOpen, setIsPrintOpen] = useState(false);
     const mapRef = useRef<L.Map>(null);
 
@@ -189,7 +214,7 @@ const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVe
         }).format(value);
     };
 
-    // Fetch Batas Desa & Titik Batas Administrasi GeoJSON
+    // Fetch Batas Desa, Batas Kecamatan, Titik Batas & Unified Overlay GeoJSON Layers
     useEffect(() => {
         fetch('/batas_desa.json')
             .then(res => res.json())
@@ -205,7 +230,144 @@ const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVe
             .then(res => res.json())
             .then(data => setTitikBatasData(data))
             .catch(err => console.error("Error loading titik batas adm:", err));
+
+        Promise.all([
+            fetch('/sarpras_pendidikan_tkn.geojson').then(res => res.json()).catch(() => ({ features: [] })),
+            fetch('/sarpras_pendidikan_sdn.geojson').then(res => res.json()).catch(() => ({ features: [] })),
+            fetch('/sarpras_pendidikan_smpn.geojson').then(res => res.json()).catch(() => ({ features: [] })),
+            fetch('/jaringan_jalan_lobar.geojson').then(res => res.json()).catch(() => ({ features: [] })),
+            fetch('/pju_senggigi_inti.geojson').then(res => res.json()).catch(() => ({ features: [] }))
+        ]).then(([tkn, sdn, smpn, jalan, pju]) => {
+            setTknData(tkn?.features || []);
+            setSdnData(sdn?.features || []);
+            setSmpnData(smpn?.features || []);
+            setJalanData(jalan?.features || []);
+            setPjuData(pju?.features || []);
+        });
     }, []);
+
+    // Apply initialLayerPreset when navigated from Dashboard / Admin
+    useEffect(() => {
+        if (initialLayerPreset === 'sarpras') {
+            setShowTkn(true);
+            setShowSdn(true);
+            setShowSmpn(true);
+            setIsLayerPanelOpen(true);
+        } else if (initialLayerPreset === 'infrastruktur') {
+            setShowJalanMantap(true);
+            setShowJalanTidakMantap(true);
+            setShowJalanBelumTerdata(true);
+            setIsLayerPanelOpen(true);
+        }
+    }, [initialLayerPreset]);
+
+    const normKecOverlay = (s: string) =>
+        (s || '').trim().toLowerCase().replace(/^batu\s+layar$/, 'batulayar').replace(/^gunung\s+sari$/, 'gunungsari');
+
+    const overlayKecList = useMemo(() => {
+        const set = new Set<string>();
+        [...tknData, ...sdnData, ...smpnData, ...jalanData].forEach((f: any) => {
+            const k = (f?.properties?.kecamatan || '').trim();
+            if (k) {
+                const fixed = normKecOverlay(k) === 'batulayar' ? 'Batulayar' : normKecOverlay(k) === 'gunungsari' ? 'Gunungsari' : k;
+                set.add(fixed);
+            }
+        });
+        return ['ALL', ...Array.from(set).sort()];
+    }, [tknData, sdnData, smpnData, jalanData]);
+
+    const filteredJalanGeoJson = useMemo(() => {
+        const anyJalan = showJalanMantap || showJalanTidakMantap || showJalanBelumTerdata;
+        if (!anyJalan || jalanData.length === 0) return null;
+        const q = overlaySearch.trim().toLowerCase();
+        const features = jalanData.filter((f: any) => {
+            const p = f.properties || {};
+            const k = p.kategori_kondisi;
+            if (k === 'mantap' && !showJalanMantap) return false;
+            if (k === 'tidak_mantap' && !showJalanTidakMantap) return false;
+            if (k !== 'mantap' && k !== 'tidak_mantap' && !showJalanBelumTerdata) return false;
+            if (overlayKecFilter !== 'ALL' && normKecOverlay(p.kecamatan) !== normKecOverlay(overlayKecFilter)) return false;
+            if (q && !(p.nm_ruas || '').toLowerCase().includes(q) && !(p.desa || '').toLowerCase().includes(q) && !(p.no_ruas || '').toLowerCase().includes(q)) return false;
+            return true;
+        });
+        return { type: 'FeatureCollection', features };
+    }, [jalanData, showJalanMantap, showJalanTidakMantap, showJalanBelumTerdata, overlayKecFilter, overlaySearch]);
+
+    const filteredSarprasGeoJson = useMemo(() => {
+        const anySarpras = showTkn || showSdn || showSmpn;
+        if (!anySarpras) return null;
+        const q = overlaySearch.trim().toLowerCase();
+        const list: any[] = [];
+        if (showTkn) list.push(...tknData.map(f => ({ ...f, properties: { ...f.properties, _layerKey: 'tkn' } })));
+        if (showSdn) list.push(...sdnData.map(f => ({ ...f, properties: { ...f.properties, _layerKey: 'sdn' } })));
+        if (showSmpn) list.push(...smpnData.map(f => ({ ...f, properties: { ...f.properties, _layerKey: 'smpn' } })));
+        const features = list.filter((f: any) => {
+            const p = f.properties || {};
+            if (overlayKecFilter !== 'ALL' && normKecOverlay(p.kecamatan) !== normKecOverlay(overlayKecFilter)) return false;
+            if (q && !(p.nama || '').toLowerCase().includes(q) && !(p.desa || '').toLowerCase().includes(q)) return false;
+            return true;
+        });
+        return { type: 'FeatureCollection', features };
+    }, [tknData, sdnData, smpnData, showTkn, showSdn, showSmpn, overlayKecFilter, overlaySearch]);
+
+    const filteredPjuGeoJson = useMemo(() => {
+        if ((!showPjuEksisting && !showPjuBaru) || pjuData.length === 0) return null;
+        const features = pjuData.filter((f: any) => {
+            const isEks = f?.properties?.status === 'Eksisting 2025';
+            return isEks ? showPjuEksisting : showPjuBaru;
+        });
+        return { type: 'FeatureCollection', features };
+    }, [pjuData, showPjuEksisting, showPjuBaru]);
+
+    const quickSearchHits = useMemo(() => {
+        const q = overlaySearch.trim().toLowerCase();
+        if (q.length < 2) return [];
+        const hits: Array<{ label: string; sub: string; badge: string; color: string; lat: number; lng: number }> = [];
+        (filteredSarprasGeoJson?.features || []).forEach((f: any) => {
+            if (hits.length >= 6) return;
+            const p = f.properties || {};
+            const [lng, lat] = f.geometry?.coordinates || [];
+            if (lat && lng) {
+                hits.push({
+                    label: p.nama,
+                    sub: `${p.desa || '-'}, ${p.kecamatan || '-'}`,
+                    badge: p._layerKey === 'tkn' ? 'TKN' : p._layerKey === 'sdn' ? 'SDN' : 'SMPN',
+                    color: p._layerKey === 'tkn' ? 'bg-amber-100 text-amber-700' : p._layerKey === 'sdn' ? 'bg-blue-100 text-blue-700' : 'bg-violet-100 text-violet-700',
+                    lat,
+                    lng
+                });
+            }
+        });
+        (filteredJalanGeoJson?.features || []).forEach((f: any) => {
+            if (hits.length >= 8) return;
+            const p = f.properties || {};
+            const coords = f.geometry?.type === 'MultiLineString' ? f.geometry.coordinates?.[0] : f.geometry?.coordinates;
+            const mid = coords?.[Math.floor((coords?.length || 0) / 2)];
+            if (mid && mid.length >= 2) {
+                hits.push({
+                    label: p.nm_ruas || 'Ruas Jalan',
+                    sub: `${p.desa || '-'}, ${p.kecamatan || '-'} · ${p.panjang_km ?? p.panjang_geom_km ?? '-'} km`,
+                    badge: p.kategori_kondisi === 'mantap' ? 'Mantap' : p.kategori_kondisi === 'tidak_mantap' ? 'Tdk Mantap' : 'Jalan',
+                    color: p.kategori_kondisi === 'mantap' ? 'bg-emerald-100 text-emerald-700' : p.kategori_kondisi === 'tidak_mantap' ? 'bg-red-100 text-red-700' : 'bg-slate-100 text-slate-700',
+                    lat: mid[1],
+                    lng: mid[0]
+                });
+            }
+        });
+        return hits;
+    }, [overlaySearch, filteredSarprasGeoJson, filteredJalanGeoJson]);
+
+    const activeOverlayCount = [
+        showBatasDesa,
+        showBatasKecamatan,
+        showTitikBatas,
+        showProjects,
+        showTkn,
+        showSdn,
+        showSmpn,
+        showJalanMantap || showJalanTidakMantap || showJalanBelumTerdata,
+        showPjuEksisting || showPjuBaru
+    ].filter(Boolean).length;
 
     // Sync selectedProject (dari DataDesa table) ke projectToFocus dan fetch related
     useEffect(() => {
@@ -649,10 +811,137 @@ const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVe
                     />
                 )}
 
+                {/* Unified Overlay: Jaringan Jalan Kabupaten */}
+                {filteredJalanGeoJson && filteredJalanGeoJson.features.length > 0 && (
+                    <GeoJSON
+                        key={`jalan-overlay-${filteredJalanGeoJson.features.length}-${showJalanMantap}-${showJalanTidakMantap}-${showJalanBelumTerdata}-${overlayKecFilter}-${overlaySearch}`}
+                        data={filteredJalanGeoJson as any}
+                        style={(feature) => {
+                            const k = feature?.properties?.kategori_kondisi;
+                            const color = k === 'mantap' ? '#16a34a' : k === 'tidak_mantap' ? '#dc2626' : '#64748b';
+                            return { color, weight: 3.5, opacity: 0.9 };
+                        }}
+                        onEachFeature={(feature, layer) => {
+                            const p = feature.properties || {};
+                            const k = p.kategori_kondisi;
+                            const badgeBg = k === 'mantap' ? 'bg-emerald-100 text-emerald-700' : k === 'tidak_mantap' ? 'bg-red-100 text-red-700' : 'bg-slate-100 text-slate-700';
+                            const badgeTxt = k === 'mantap' ? 'Kondisi Mantap' : k === 'tidak_mantap' ? 'Tidak Mantap' : 'Belum Terdata';
+                            layer.bindTooltip(
+                                `<div style="font-size:11px;"><strong>${p.nm_ruas || 'Ruas Jalan'}</strong><br/><span style="color:#475569">${badgeTxt} · ${p.panjang_km ?? p.panjang_geom_km ?? '-'} km</span></div>`,
+                                { sticky: true }
+                            );
+                            layer.bindPopup(`
+                                <div class="p-1 min-w-[230px]">
+                                    <div class="flex items-center justify-between gap-2 border-b pb-1.5 mb-2">
+                                        <h4 class="font-bold text-slate-900 text-xs">${p.nm_ruas || 'Ruas Jalan Kabupaten'}</h4>
+                                        <span class="px-1.5 py-0.5 rounded text-[9px] font-bold whitespace-nowrap ${badgeBg}">${badgeTxt}</span>
+                                    </div>
+                                    <div class="space-y-1 text-[11px]">
+                                        <div class="flex justify-between gap-3"><span class="text-slate-500">Desa / Kec:</span><span class="font-semibold text-right">${p.desa || '-'}, ${p.kecamatan || '-'}</span></div>
+                                        <div class="flex justify-between gap-3"><span class="text-slate-500">Panjang Ruas:</span><span class="font-bold text-slate-800">${p.panjang_km ?? p.panjang_geom_km ?? '-'} km</span></div>
+                                        <div class="flex justify-between gap-3"><span class="text-slate-500">Lebar / Perkerasan:</span><span class="font-semibold">${p.lbr_keras ? `${p.lbr_keras} m` : '-'} · ${p.tipe_keras || '-'}</span></div>
+                                        <div class="flex justify-between gap-3"><span class="text-slate-500">Fungsi / Status:</span><span class="font-semibold">${p.fungsi || '-'} (${p.status || 'Jalan Kab.'})</span></div>
+                                        ${p.jns_pen ? `<div class="flex justify-between gap-3"><span class="text-slate-500">Penanganan:</span><span class="font-semibold text-blue-700">${p.jns_pen}</span></div>` : ''}
+                                    </div>
+                                </div>
+                            `);
+                            layer.on({
+                                mouseover: (e) => (e.target as L.Path).setStyle({ weight: 5.5, opacity: 1 }),
+                                mouseout: (e) => (e.target as L.Path).setStyle({ weight: 3.5, opacity: 0.9 })
+                            });
+                        }}
+                    />
+                )}
+
+                {/* Unified Overlay: Sarpras Pendidikan (TKN, SDN, SMPN) */}
+                {filteredSarprasGeoJson && filteredSarprasGeoJson.features.length > 0 && (
+                    <GeoJSON
+                        key={`sarpras-overlay-${filteredSarprasGeoJson.features.length}-${showTkn}-${showSdn}-${showSmpn}-${overlayKecFilter}-${overlaySearch}`}
+                        data={filteredSarprasGeoJson as any}
+                        pointToLayer={(feature, latlng) => {
+                            const lk = feature?.properties?._layerKey;
+                            const fillColor = lk === 'tkn' ? '#f59e0b' : lk === 'sdn' ? '#2563eb' : '#7c3aed';
+                            return L.circleMarker(latlng, {
+                                radius: lk === 'smpn' ? 6.5 : lk === 'tkn' ? 6 : 5,
+                                fillColor,
+                                color: '#ffffff',
+                                weight: 1.8,
+                                opacity: 1,
+                                fillOpacity: 0.92
+                            });
+                        }}
+                        onEachFeature={(feature, layer) => {
+                            const p = feature.properties || {};
+                            const lk = p._layerKey;
+                            const badgeCls = lk === 'tkn' ? 'bg-amber-100 text-amber-800' : lk === 'sdn' ? 'bg-blue-100 text-blue-800' : 'bg-violet-100 text-violet-800';
+                            const [lng, lat] = (feature.geometry as any)?.coordinates || [];
+                            layer.bindTooltip(
+                                `<div style="font-size:11px;"><strong>${p.nama || 'Sekolah'}</strong><br/><span style="color:#475569">${p.jenjang || ''} · ${p.desa || '-'}</span></div>`,
+                                { direction: 'top', offset: [0, -6] }
+                            );
+                            layer.bindPopup(`
+                                <div class="p-1 min-w-[225px]">
+                                    <div class="flex items-center justify-between gap-2 border-b pb-1.5 mb-2">
+                                        <h4 class="font-bold text-slate-900 text-xs leading-snug">${p.nama || '-'}</h4>
+                                        <span class="px-1.5 py-0.5 rounded text-[9px] font-bold whitespace-nowrap ${badgeCls}">${p.jenjang || '-'}</span>
+                                    </div>
+                                    <div class="space-y-1 text-[11px]">
+                                        <div class="flex justify-between gap-3"><span class="text-slate-500">Desa / Kel:</span><span class="font-semibold">${p.desa || '-'}</span></div>
+                                        <div class="flex justify-between gap-3"><span class="text-slate-500">Kecamatan:</span><span class="font-semibold">${p.kecamatan || '-'}</span></div>
+                                        ${p.kode ? `<div class="flex justify-between gap-3"><span class="text-slate-500">Kode:</span><span class="font-mono font-bold">${p.kode}</span></div>` : ''}
+                                        <div class="flex justify-between gap-3"><span class="text-slate-500">Koordinat:</span><span class="font-mono text-[10px]">${lat?.toFixed(5)}, ${lng?.toFixed(5)}</span></div>
+                                    </div>
+                                    ${lat && lng ? `<a href="https://www.google.com/maps?q=${lat},${lng}" target="_blank" rel="noopener noreferrer" class="mt-2 block text-center text-[10px] font-bold text-blue-600 hover:underline border-t pt-1.5">Buka di Google Maps ↗</a>` : ''}
+                                </div>
+                            `);
+                        }}
+                    />
+                )}
+
+                {/* Unified Overlay: PJU Kawasan Senggigi Inti */}
+                {filteredPjuGeoJson && filteredPjuGeoJson.features.length > 0 && (
+                    <GeoJSON
+                        key={`pju-overlay-${filteredPjuGeoJson.features.length}-${showPjuEksisting}-${showPjuBaru}`}
+                        data={filteredPjuGeoJson as any}
+                        pointToLayer={(feature, latlng) => {
+                            const isEks = feature?.properties?.status === 'Eksisting 2025';
+                            return L.circleMarker(latlng, {
+                                radius: 5,
+                                fillColor: isEks ? '#eab308' : '#06b6d4',
+                                color: '#0f172a',
+                                weight: 1.2,
+                                opacity: 1,
+                                fillOpacity: 0.92
+                            });
+                        }}
+                        onEachFeature={(feature, layer) => {
+                            const p = feature.properties || {};
+                            const isEks = p.status === 'Eksisting 2025';
+                            layer.bindTooltip(
+                                `<div style="font-size:11px;"><strong>${p.nama || 'PJU'}</strong><br/><span style="color:#475569">${p.status || '-'}</span></div>`,
+                                { direction: 'top', offset: [0, -5] }
+                            );
+                            layer.bindPopup(`
+                                <div class="p-1 min-w-[220px]">
+                                    <div class="flex items-center justify-between gap-2 border-b pb-1.5 mb-2">
+                                        <h4 class="font-bold text-slate-900 text-xs">${p.nama || 'Titik PJU'}</h4>
+                                        <span class="px-1.5 py-0.5 rounded text-[9px] font-bold whitespace-nowrap ${isEks ? 'bg-yellow-100 text-yellow-800' : 'bg-cyan-100 text-cyan-800'}">${p.status || '-'}</span>
+                                    </div>
+                                    <div class="space-y-1 text-[11px]">
+                                        <div class="flex justify-between gap-3"><span class="text-slate-500">Koridor:</span><span class="font-semibold text-right">${p.koridor || '-'}</span></div>
+                                        <div class="flex justify-between gap-3"><span class="text-slate-500">Desa / Kec:</span><span class="font-semibold">${p.desa || '-'}, ${p.kecamatan || '-'}</span></div>
+                                        <div class="flex justify-between gap-3"><span class="text-slate-500">Spesifikasi:</span><span class="font-semibold text-right">${p.spesifikasi || '-'}</span></div>
+                                    </div>
+                                </div>
+                            `);
+                        }}
+                    />
+                )}
+
                 <SearchSyncHandler onSearchComplete={handleSearchComplete} permanentProjects={permanentProjects} />
                 <MapFocusHandler target={focusTarget} />
 
-                {vizMode === 'default' && mergedProjects.length > 0 && (
+                {showProjects && vizMode === 'default' && mergedProjects.length > 0 && (
                     <ProjectMarkers
                         projects={mergedProjects}
                         vizMode={vizMode}
@@ -673,6 +962,256 @@ const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVe
                     </>
                 )}
             </LMapContainer>
+
+            {/* Unified Collapsible Layer Control Panel (Left) */}
+            <div className="absolute top-16 left-3 z-[400]">
+                {!isLayerPanelOpen ? (
+                    <button
+                        onClick={() => setIsLayerPanelOpen(true)}
+                        className="flex items-center gap-2 bg-[#002e5d] text-white px-3.5 py-2 rounded-xl shadow-2xl border border-white/20 hover:bg-[#003f7f] transition-all text-xs font-bold"
+                    >
+                        <SlidersHorizontal size={15} className="text-yellow-400" />
+                        <span>Layer Peta</span>
+                        <span className="px-1.5 py-0.5 rounded-full bg-yellow-400 text-slate-900 text-[10px] font-extrabold">{activeOverlayCount}</span>
+                    </button>
+                ) : (
+                    <div className="w-[275px] max-h-[calc(100vh-225px)] flex flex-col bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-slate-200/90 overflow-hidden">
+                        {/* Header */}
+                        <div className="bg-gradient-to-r from-[#002e5d] to-[#004080] text-white px-3.5 py-2.5 flex items-center justify-between shrink-0">
+                            <div className="flex items-center gap-2">
+                                <SlidersHorizontal size={15} className="text-yellow-400" />
+                                <div>
+                                    <div className="text-xs font-extrabold tracking-wide leading-tight">LAYER & OVERLAY PETA</div>
+                                    <div className="text-[9px] text-sky-200">{activeOverlayCount} grup layer aktif · Analisis Irisan</div>
+                                </div>
+                            </div>
+                            <button
+                                onClick={() => setIsLayerPanelOpen(false)}
+                                className="p-1 rounded-lg hover:bg-white/15 text-slate-200 transition-colors"
+                                title="Tutup Panel Layer"
+                            >
+                                <ChevronLeft size={16} />
+                            </button>
+                        </div>
+
+                        {/* Filter Kecamatan & Quick Search */}
+                        <div className="p-2.5 border-b border-slate-200 bg-slate-50/80 space-y-2 shrink-0">
+                            <select
+                                value={overlayKecFilter}
+                                onChange={(e) => setOverlayKecFilter(e.target.value)}
+                                className="w-full text-[11px] font-semibold bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            >
+                                {overlayKecList.map(k => (
+                                    <option key={k} value={k}>
+                                        {k === 'ALL' ? 'Filter Overlay: Semua Kecamatan' : `Kec. ${k}`}
+                                    </option>
+                                ))}
+                            </select>
+                            {(showTkn || showSdn || showSmpn || showJalanMantap || showJalanTidakMantap || showJalanBelumTerdata) && (
+                                <div className="relative">
+                                    <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                                    <input
+                                        type="text"
+                                        value={overlaySearch}
+                                        onChange={(e) => setOverlaySearch(e.target.value)}
+                                        placeholder="Cari sekolah / ruas jalan..."
+                                        className="w-full text-[11px] bg-white border border-slate-200 rounded-lg pl-7 pr-7 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                    />
+                                    {overlaySearch && (
+                                        <button
+                                            onClick={() => setOverlaySearch('')}
+                                            className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                                        >
+                                            <X size={12} />
+                                        </button>
+                                    )}
+                                </div>
+                            )}
+                            {quickSearchHits.length > 0 && (
+                                <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100 max-h-36 overflow-y-auto shadow-sm">
+                                    {quickSearchHits.map((h, i) => (
+                                        <button
+                                            key={i}
+                                            onClick={() => mapRef.current?.flyTo([h.lat, h.lng], 15, { duration: 0.7 })}
+                                            className="w-full text-left px-2.5 py-1.5 hover:bg-blue-50 flex items-center justify-between gap-2 transition-colors"
+                                        >
+                                            <div className="min-w-0">
+                                                <div className="text-[10px] font-bold text-slate-800 truncate">{h.label}</div>
+                                                <div className="text-[9px] text-slate-500 truncate">{h.sub}</div>
+                                            </div>
+                                            <span className={`px-1.5 py-0.5 rounded text-[8px] font-bold shrink-0 ${h.color}`}>{h.badge}</span>
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Layer Groups */}
+                        <div className="p-2.5 space-y-3 overflow-y-auto text-[11px]">
+                            {/* 1. Batas Administrasi */}
+                            <div>
+                                <div className="text-[9px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5 flex items-center gap-1.5">
+                                    <Layers size={11} className="text-orange-500" />
+                                    <span>Batas Administrasi</span>
+                                </div>
+                                <div className="space-y-1">
+                                    <label className="flex items-center justify-between px-2 py-1 rounded-lg hover:bg-slate-50 cursor-pointer">
+                                        <span className="flex items-center gap-2 font-semibold text-slate-700">
+                                            <input type="checkbox" checked={showBatasDesa} onChange={e => setShowBatasDesa(e.target.checked)} className="accent-orange-500" />
+                                            <span>Batas Desa</span>
+                                        </span>
+                                        <span className="text-[9px] font-bold text-slate-400">133</span>
+                                    </label>
+                                    <label className="flex items-center justify-between px-2 py-1 rounded-lg hover:bg-slate-50 cursor-pointer">
+                                        <span className="flex items-center gap-2 font-semibold text-slate-700">
+                                            <input type="checkbox" checked={showBatasKecamatan} onChange={e => setShowBatasKecamatan(e.target.checked)} className="accent-blue-900" />
+                                            <span>Batas Kecamatan</span>
+                                        </span>
+                                        <span className="text-[9px] font-bold text-slate-400">10</span>
+                                    </label>
+                                    <label className="flex items-center justify-between px-2 py-1 rounded-lg hover:bg-slate-50 cursor-pointer">
+                                        <span className="flex items-center gap-2 font-semibold text-slate-700">
+                                            <input type="checkbox" checked={showTitikBatas} onChange={e => setShowTitikBatas(e.target.checked)} className="accent-violet-600" />
+                                            <span>Titik Batas Adm (TK)</span>
+                                        </span>
+                                        <span className="text-[9px] font-bold text-slate-400">237</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            {/* 2. Proyek & Kantor Desa */}
+                            <div className="border-t border-slate-100 pt-2">
+                                <div className="text-[9px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5 flex items-center gap-1.5">
+                                    <MapPin size={11} className="text-sky-500" />
+                                    <span>Proyek & Kantor Desa</span>
+                                </div>
+                                <label className="flex items-center justify-between px-2 py-1 rounded-lg hover:bg-slate-50 cursor-pointer">
+                                    <span className="flex items-center gap-2 font-semibold text-slate-700">
+                                        <input type="checkbox" checked={showProjects} onChange={e => setShowProjects(e.target.checked)} className="accent-sky-600" />
+                                        <span>Titik Proyek / Kantor Desa</span>
+                                    </span>
+                                    <span className="text-[9px] font-bold text-sky-600">{mergedProjects.length}</span>
+                                </label>
+                            </div>
+
+                            {/* 3. Sarpras Pendidikan */}
+                            <div className="border-t border-slate-100 pt-2">
+                                <div className="flex items-center justify-between mb-1.5">
+                                    <span className="text-[9px] font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                                        <GraduationCap size={11} className="text-blue-600" />
+                                        <span>Sarpras Pendidikan</span>
+                                    </span>
+                                    <button
+                                        onClick={() => {
+                                            const next = !(showTkn && showSdn && showSmpn);
+                                            setShowTkn(next);
+                                            setShowSdn(next);
+                                            setShowSmpn(next);
+                                        }}
+                                        className="text-[9px] font-bold text-blue-600 hover:underline"
+                                    >
+                                        {showTkn && showSdn && showSmpn ? 'Matikan' : 'Semua'}
+                                    </button>
+                                </div>
+                                <div className="space-y-1">
+                                    <label className="flex items-center justify-between px-2 py-1 rounded-lg hover:bg-slate-50 cursor-pointer">
+                                        <span className="flex items-center gap-2 font-semibold text-slate-700">
+                                            <input type="checkbox" checked={showTkn} onChange={e => setShowTkn(e.target.checked)} className="accent-amber-500" />
+                                            <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+                                            <span>TK Negeri (TKN)</span>
+                                        </span>
+                                        <span className="text-[9px] font-bold text-slate-400">{tknData.length || 25}</span>
+                                    </label>
+                                    <label className="flex items-center justify-between px-2 py-1 rounded-lg hover:bg-slate-50 cursor-pointer">
+                                        <span className="flex items-center gap-2 font-semibold text-slate-700">
+                                            <input type="checkbox" checked={showSdn} onChange={e => setShowSdn(e.target.checked)} className="accent-blue-600" />
+                                            <span className="w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>
+                                            <span>SD Negeri (SDN)</span>
+                                        </span>
+                                        <span className="text-[9px] font-bold text-slate-400">{sdnData.length || 358}</span>
+                                    </label>
+                                    <label className="flex items-center justify-between px-2 py-1 rounded-lg hover:bg-slate-50 cursor-pointer">
+                                        <span className="flex items-center gap-2 font-semibold text-slate-700">
+                                            <input type="checkbox" checked={showSmpn} onChange={e => setShowSmpn(e.target.checked)} className="accent-violet-600" />
+                                            <span className="w-2 h-2 rounded-full bg-violet-600 shrink-0"></span>
+                                            <span>SMP Negeri (SMPN)</span>
+                                        </span>
+                                        <span className="text-[9px] font-bold text-slate-400">{smpnData.length || 55}</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            {/* 4. Infrastruktur Jalan & PJU */}
+                            <div className="border-t border-slate-100 pt-2">
+                                <div className="flex items-center justify-between mb-1.5">
+                                    <span className="text-[9px] font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                                        <Route size={11} className="text-emerald-600" />
+                                        <span>Infrastruktur Jalan & PJU</span>
+                                    </span>
+                                    <button
+                                        onClick={() => {
+                                            const next = !(showJalanMantap && showJalanTidakMantap && showJalanBelumTerdata);
+                                            setShowJalanMantap(next);
+                                            setShowJalanTidakMantap(next);
+                                            setShowJalanBelumTerdata(next);
+                                        }}
+                                        className="text-[9px] font-bold text-emerald-600 hover:underline"
+                                    >
+                                        {showJalanMantap && showJalanTidakMantap && showJalanBelumTerdata ? 'Matikan' : 'Semua Jalan'}
+                                    </button>
+                                </div>
+                                <div className="space-y-1">
+                                    <label className="flex items-center justify-between px-2 py-1 rounded-lg hover:bg-slate-50 cursor-pointer">
+                                        <span className="flex items-center gap-2 font-semibold text-slate-700">
+                                            <input type="checkbox" checked={showJalanMantap} onChange={e => setShowJalanMantap(e.target.checked)} className="accent-emerald-600" />
+                                            <span className="w-3 h-0.5 bg-emerald-600 shrink-0"></span>
+                                            <span>Jalan Kab. Mantap</span>
+                                        </span>
+                                    </label>
+                                    <label className="flex items-center justify-between px-2 py-1 rounded-lg hover:bg-slate-50 cursor-pointer">
+                                        <span className="flex items-center gap-2 font-semibold text-slate-700">
+                                            <input type="checkbox" checked={showJalanTidakMantap} onChange={e => setShowJalanTidakMantap(e.target.checked)} className="accent-red-600" />
+                                            <span className="w-3 h-0.5 bg-red-600 shrink-0"></span>
+                                            <span>Jalan Tdk Mantap</span>
+                                        </span>
+                                    </label>
+                                    <label className="flex items-center justify-between px-2 py-1 rounded-lg hover:bg-slate-50 cursor-pointer">
+                                        <span className="flex items-center gap-2 font-semibold text-slate-700">
+                                            <input type="checkbox" checked={showJalanBelumTerdata} onChange={e => setShowJalanBelumTerdata(e.target.checked)} className="accent-slate-500" />
+                                            <span className="w-3 h-0.5 bg-slate-500 shrink-0"></span>
+                                            <span>Jalan Blm Terdata</span>
+                                        </span>
+                                    </label>
+                                    <div className="pt-1 border-t border-slate-100 mt-1 space-y-1">
+                                        <label className="flex items-center justify-between px-2 py-1 rounded-lg hover:bg-slate-50 cursor-pointer">
+                                            <span className="flex items-center gap-2 font-semibold text-slate-700">
+                                                <input type="checkbox" checked={showPjuEksisting} onChange={e => setShowPjuEksisting(e.target.checked)} className="accent-yellow-500" />
+                                                <Lightbulb size={11} className="text-yellow-500 shrink-0" />
+                                                <span>PJU Senggigi Eksisting</span>
+                                            </span>
+                                        </label>
+                                        <label className="flex items-center justify-between px-2 py-1 rounded-lg hover:bg-slate-50 cursor-pointer">
+                                            <span className="flex items-center gap-2 font-semibold text-slate-700">
+                                                <input type="checkbox" checked={showPjuBaru} onChange={e => setShowPjuBaru(e.target.checked)} className="accent-cyan-500" />
+                                                <Lightbulb size={11} className="text-cyan-500 shrink-0" />
+                                                <span>PJU Usulan Baru</span>
+                                            </span>
+                                        </label>
+                                        {(showPjuEksisting || showPjuBaru) && (
+                                            <button
+                                                onClick={() => mapRef.current?.flyTo([-8.4995, 116.048], 15, { duration: 0.8 })}
+                                                className="w-full mt-1 py-1 px-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-bold transition-colors"
+                                            >
+                                                Fokus Koridor PJU Senggigi ↗
+                                            </button>
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                )}
+            </div>
 
             {/* Float Controls */}
             <div className="absolute top-4 right-4 z-[400] flex flex-col gap-3">
