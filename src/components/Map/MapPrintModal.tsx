@@ -124,6 +124,7 @@ const MapPrintModal: React.FC<MapPrintModalProps> = ({
     const [showSdn, setShowSdn] = useState(false);
     const [showSmpn, setShowSmpn] = useState(false);
     const [showPju, setShowPju] = useState(false);
+    const [showTitikBatas, setShowTitikBatas] = useState(false);
     const [showVillageDots, setShowVillageDots] = useState(true);
     const [showLabels, setShowLabels] = useState(true);
 
@@ -134,6 +135,7 @@ const MapPrintModal: React.FC<MapPrintModalProps> = ({
     const [sdnData, setSdnData] = useState<any[]>([]);
     const [smpnData, setSmpnData] = useState<any[]>([]);
     const [pjuData, setPjuData] = useState<any[]>([]);
+    const [titikBatasData, setTitikBatasData] = useState<any[]>([]);
 
     useEffect(() => {
         document.body.classList.add('printing-map');
@@ -160,14 +162,16 @@ const MapPrintModal: React.FC<MapPrintModalProps> = ({
             fetch('/sarpras_pendidikan_tkn.geojson').then(r => r.json()).catch(() => ({ features: [] })),
             fetch('/sarpras_pendidikan_sdn.geojson').then(r => r.json()).catch(() => ({ features: [] })),
             fetch('/sarpras_pendidikan_smpn.geojson').then(r => r.json()).catch(() => ({ features: [] })),
-            fetch('/pju_senggigi_inti.geojson').then(r => r.json()).catch(() => ({ features: [] }))
-        ]).then(([neighbors, jalan, tkn, sdn, smpn, pju]) => {
+            fetch('/pju_senggigi_inti.geojson').then(r => r.json()).catch(() => ({ features: [] })),
+            fetch('/titik_batas_adm.geojson').then(r => r.json()).catch(() => ({ features: [] }))
+        ]).then(([neighbors, jalan, tkn, sdn, smpn, pju, titikBatas]) => {
             setNeighborsData(neighbors.features || []);
             setJalanData(jalan.features || []);
             setTknData(tkn.features || []);
             setSdnData(sdn.features || []);
             setSmpnData(smpn.features || []);
             setPjuData(pju.features || []);
+            setTitikBatasData(titikBatas.features || []);
         });
     }, []);
 
@@ -520,6 +524,10 @@ const MapPrintModal: React.FC<MapPrintModalProps> = ({
             pointAndLineItems.push({ color: '#eab308', label: 'PJU Eksisting', kind: 'circle' });
             pointAndLineItems.push({ color: '#06b6d4', label: 'PJU Usulan Baru', kind: 'circle' });
         }
+        if (showTitikBatas) {
+            pointAndLineItems.push({ color: '#dc2626', label: 'Titik Batas Simpul 3 Desa', kind: 'circle' });
+            pointAndLineItems.push({ color: '#7c3aed', label: 'Titik Batas Adm (TK)', kind: 'circle' });
+        }
 
         // Thematic / Kecamatan Grid
         let thematicGrid: Array<{ color: string; label: string }> = [];
@@ -567,7 +575,7 @@ const MapPrintModal: React.FC<MapPrintModalProps> = ({
         }
 
         return { pointAndLineItems, thematicGrid };
-    }, [showBatas, showVillageDots, showJalan, showTkn, showSdn, showSmpn, showPju, selectedDesa, selectedKec, basemap, printVizMode]);
+    }, [showBatas, showVillageDots, showJalan, showTkn, showSdn, showSmpn, showPju, showTitikBatas, selectedDesa, selectedKec, basemap, printVizMode]);
 
     // Unique village dots from projects
     const villageDots = useMemo(() => {
@@ -1074,6 +1082,10 @@ const MapPrintModal: React.FC<MapPrintModalProps> = ({
                                     <span className="font-semibold text-slate-700">PJU Senggigi Inti</span>
                                 </label>
                                 <label className="flex items-center gap-2 p-2 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                    <input type="checkbox" checked={showTitikBatas} onChange={e => setShowTitikBatas(e.target.checked)} className="accent-violet-600" />
+                                    <span className="font-semibold text-slate-700">Titik Batas Adm (237)</span>
+                                </label>
+                                <label className="flex items-center gap-2 p-2 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
                                     <input type="checkbox" checked={showVillageDots} onChange={e => setShowVillageDots(e.target.checked)} className="accent-sky-500" />
                                     <span className="font-semibold text-slate-700">Titik Kantor Desa</span>
                                 </label>
@@ -1331,6 +1343,10 @@ const MapPrintModal: React.FC<MapPrintModalProps> = ({
                     <input type="checkbox" checked={showPju} onChange={e => setShowPju(e.target.checked)} className="accent-yellow-400" />
                     <Lightbulb size={12} className="text-yellow-300" />
                     <span>PJU Senggigi Inti</span>
+                </label>
+                <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" checked={showTitikBatas} onChange={e => setShowTitikBatas(e.target.checked)} className="accent-violet-400" />
+                    <span>Titik Batas Adm (237)</span>
                 </label>
                 <label className="inline-flex items-center gap-1.5 cursor-pointer">
                     <input type="checkbox" checked={showVillageDots} onChange={e => setShowVillageDots(e.target.checked)} className="accent-sky-400" />
@@ -1623,6 +1639,26 @@ const MapPrintModal: React.FC<MapPrintModalProps> = ({
                                                 fill={isEks ? '#eab308' : '#06b6d4'}
                                                 stroke="#0f172a"
                                                 strokeWidth={0.5}
+                                            />
+                                        );
+                                    })}
+
+                                {/* Titik Batas Administrasi */}
+                                {showTitikBatas &&
+                                    titikBatasData.map((f, idx) => {
+                                        const [lon, lat] = f.geometry.coordinates;
+                                        if (!inBbox(lon, lat)) return null;
+                                        const [px, py] = project(lon, lat);
+                                        const isTripoint = (f.properties?.JUMLAH_DESA_SIMPUL || 2) >= 3;
+                                        return (
+                                            <circle
+                                                key={`titik-batas-${idx}`}
+                                                cx={px}
+                                                cy={py}
+                                                r={isTripoint ? 3.8 : 2.6}
+                                                fill={isTripoint ? '#dc2626' : '#7c3aed'}
+                                                stroke="#ffffff"
+                                                strokeWidth={0.9}
                                             />
                                         );
                                     })}

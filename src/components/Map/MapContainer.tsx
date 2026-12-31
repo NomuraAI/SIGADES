@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { MapContainer as LMapContainer, TileLayer, ZoomControl, Marker, Popup, Circle, useMap, GeoJSON } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
-import { Map as MapIcon, Satellite, Mountain, Navigation, Loader2, Layers, Globe, Printer } from 'lucide-react';
+import { Map as MapIcon, Satellite, Mountain, Navigation, Loader2, Layers, Globe, Printer, Crosshair } from 'lucide-react';
 import SearchControl from './SearchControl';
 import ProjectMarkers from './ProjectMarkers';
 import MapPrintModal from './MapPrintModal';
@@ -100,6 +100,8 @@ const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVe
     );
     const [batasDesaData, setBatasDesaData] = useState<any>(null);
     const [showBatasDesa, setShowBatasDesa] = useState(true);
+    const [titikBatasData, setTitikBatasData] = useState<any>(null);
+    const [showTitikBatas, setShowTitikBatas] = useState(false);
     const [isPrintOpen, setIsPrintOpen] = useState(false);
     const mapRef = useRef<L.Map>(null);
 
@@ -185,12 +187,17 @@ const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVe
         }).format(value);
     };
 
-    // Fetch Batas Desa GeoJSON
+    // Fetch Batas Desa & Titik Batas Administrasi GeoJSON
     useEffect(() => {
         fetch('/batas_desa.json')
             .then(res => res.json())
             .then(data => setBatasDesaData(data))
             .catch(err => console.error("Error loading boundaries:", err));
+
+        fetch('/titik_batas_adm.geojson')
+            .then(res => res.json())
+            .then(data => setTitikBatasData(data))
+            .catch(err => console.error("Error loading titik batas adm:", err));
     }, []);
 
     // Sync selectedProject (dari DataDesa table) ke projectToFocus dan fetch related
@@ -392,17 +399,22 @@ const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVe
                                 weight = 1;
                             }
 
+                            const isPersiapan = feature?.properties?.STATUS_DESA === 'Desa Persiapan';
                             return {
-                                color: vizMode === 'budget' ? 'white' : '#f97316',
-                                weight: weight,
-                                opacity: 0.8,
-                                fillColor: fillColor,
-                                fillOpacity: fillOpacity
+                                color: vizMode === 'budget' ? 'white' : (isPersiapan ? '#9333ea' : '#f97316'),
+                                weight: isPersiapan && vizMode === 'default' ? 2.5 : weight,
+                                dashArray: isPersiapan && vizMode === 'default' ? '5, 4' : undefined,
+                                opacity: 0.85,
+                                fillColor: isPersiapan && vizMode === 'default' ? '#a855f7' : fillColor,
+                                fillOpacity: isPersiapan && vizMode === 'default' ? 0.16 : fillOpacity
                             };
                         }}
                         onEachFeature={(feature, layer) => {
                             if (feature.properties && feature.properties.DESA) {
                                 const desaNameStr = feature.properties.DESA;
+                                const isPersiapan = feature.properties.STATUS_DESA === 'Desa Persiapan';
+                                const luasKm2 = feature.properties.LUAS_KM2;
+                                const luasHa = feature.properties.LUAS_HA;
                                 const normalized = normalizeName(desaNameStr);
                                 const villageProjects = mergedProjects.filter(p => 
                                     normalizeName(p.desaKelurahan || '') === normalized
@@ -412,8 +424,11 @@ const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVe
                                 const realisasiSum = villageProjects.reduce((s, p) => s + (p.realisasiAnggaran || 0), 0);
 
                                 layer.bindPopup(`
-                                    <div class="p-1 min-w-[195px]">
-                                        <h4 class="font-bold text-lobar-blue text-sm border-b pb-1 mb-2">Desa ${feature.properties.DESA}</h4>
+                                    <div class="p-1 min-w-[205px]">
+                                        <div class="flex items-center justify-between gap-2 border-b pb-1 mb-2">
+                                            <h4 class="font-bold text-lobar-blue text-sm">${isPersiapan ? '' : 'Desa '}${feature.properties.DESA}</h4>
+                                            ${isPersiapan ? '<span class="px-1.5 py-0.5 rounded text-[8px] font-bold bg-purple-100 text-purple-700 border border-purple-200 uppercase whitespace-nowrap">Persiapan</span>' : ''}
+                                        </div>
                                         <div class="space-y-1.5">
                                             <div class="flex justify-between items-center gap-4">
                                                 <span class="text-[9px] text-slate-500 uppercase font-bold">Proyek Aktif / Total</span>
@@ -423,6 +438,12 @@ const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVe
                                                 <span class="text-[9px] text-slate-500 uppercase font-bold">Pagu Menjadi</span>
                                                 <span class="text-xs font-extrabold text-green-700">${formatCurrency(budget)}</span>
                                             </div>
+                                            ${luasKm2 ? `
+                                            <div class="flex justify-between items-center gap-4">
+                                                <span class="text-[9px] text-slate-500 uppercase font-bold">Luas Peta (1:10K)</span>
+                                                <span class="text-[10px] font-bold text-slate-700">${Number(luasKm2).toFixed(2)} Km² (${Number(luasHa).toLocaleString('id-ID')} Ha)</span>
+                                            </div>
+                                            ` : ''}
                                             ${realisasiSum > 0 ? `
                                             <div class="flex justify-between items-center gap-4">
                                                 <span class="text-[9px] text-slate-500 uppercase font-bold">Realisasi Des</span>
@@ -487,6 +508,91 @@ const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVe
                     />
                 )}
 
+                {showTitikBatas && titikBatasData && (
+                    <GeoJSON
+                        key="titik-batas-adm-layer"
+                        data={titikBatasData}
+                        pointToLayer={(feature, latlng) => {
+                            const isTripoint = (feature?.properties?.JUMLAH_DESA_SIMPUL || 2) >= 3;
+                            return L.circleMarker(latlng, {
+                                radius: isTripoint ? 6.5 : 4.5,
+                                fillColor: isTripoint ? '#dc2626' : '#7c3aed',
+                                color: '#ffffff',
+                                weight: isTripoint ? 2 : 1.5,
+                                opacity: 1,
+                                fillOpacity: 0.92
+                            });
+                        }}
+                        onEachFeature={(feature, layer) => {
+                            const p = feature.properties || {};
+                            const isTripoint = (p.JUMLAH_DESA_SIMPUL || 2) >= 3;
+                            layer.bindTooltip(
+                                `<div style="font-size:11px;"><strong>${p.KODE_TITIK || 'Titik Batas'}</strong><br/><span style="color:#475569">${p.DESA_BERBATASAN || '-'}</span></div>`,
+                                { direction: 'top', offset: [0, -6] }
+                            );
+                            layer.bindPopup(`
+                                <div class="p-1 min-w-[270px] max-w-[320px]">
+                                    <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-1.5 mb-2">
+                                        <div>
+                                            <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Titik Batas Administrasi</div>
+                                            <h4 class="font-extrabold text-slate-900 text-xs leading-snug break-all">${p.KODE_TITIK || '-'}</h4>
+                                        </div>
+                                        <span class="px-1.5 py-0.5 rounded text-[9px] font-bold whitespace-nowrap ${isTripoint ? 'bg-red-100 text-red-700 border border-red-200' : 'bg-violet-100 text-violet-700 border border-violet-200'}">
+                                            ${isTripoint ? `Simpul ${p.JUMLAH_DESA_SIMPUL} Desa` : 'Batas 2 Desa'}
+                                        </span>
+                                    </div>
+                                    <div class="space-y-1.5 text-[11px]">
+                                        <div class="bg-slate-50 rounded-md p-1.5 border border-slate-100">
+                                            <div class="text-[9px] uppercase font-bold text-slate-400">Desa Berbatasan</div>
+                                            <div class="font-bold text-slate-800">${p.DESA_BERBATASAN || '-'}</div>
+                                            <div class="text-[10px] text-slate-500 mt-0.5">Kec. ${p.KECAMATAN_BERBATASAN || '-'}</div>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+                                            <div class="bg-slate-50 rounded p-1.5 border border-slate-100">
+                                                <div class="text-[8px] uppercase font-bold text-slate-400">Tipe Titik</div>
+                                                <div class="font-semibold text-slate-700">${p.TIPE_TITIK || '-'}</div>
+                                            </div>
+                                            <div class="bg-slate-50 rounded p-1.5 border border-slate-100">
+                                                <div class="text-[8px] uppercase font-bold text-slate-400">Kelas Pilar / FCODE</div>
+                                                <div class="font-semibold text-slate-700">${p.KELAS_PILAR || '-'} · ${p.FCODE || '-'}</div>
+                                            </div>
+                                        </div>
+                                        <div class="text-[10px] flex justify-between gap-2 border-t border-slate-100 pt-1">
+                                            <span class="text-slate-500 font-semibold">Status Monumen</span>
+                                            <span class="font-bold text-slate-700 text-right">${p.STATUS_MONUMEN || '-'}</span>
+                                        </div>
+                                        <div class="bg-blue-50/70 rounded-md p-1.5 border border-blue-100 space-y-0.5 text-[10px]">
+                                            <div class="text-[8px] uppercase font-bold text-blue-600">Koordinat Geografis (WGS84)</div>
+                                            <div class="flex justify-between font-mono text-slate-800">
+                                                <span>Lat / Lng:</span>
+                                                <span class="font-bold">${p.KOORD_LAT ?? '-'}, ${p.KOORD_LNG ?? '-'}</span>
+                                            </div>
+                                            <div class="flex justify-between font-mono text-slate-700">
+                                                <span>DMS:</span>
+                                                <span>${p.KOORD_DMS_Y || '-'} | ${p.KOORD_DMS_X || '-'}</span>
+                                            </div>
+                                        </div>
+                                        <div class="bg-emerald-50/70 rounded-md p-1.5 border border-emerald-100 space-y-0.5 text-[10px]">
+                                            <div class="text-[8px] uppercase font-bold text-emerald-700">${p.ZONA_UTM || 'UTM Zone 50S'}</div>
+                                            <div class="flex justify-between font-mono text-slate-800">
+                                                <span>X (Easting):</span>
+                                                <span class="font-bold">${p.UTM_X != null ? Number(p.UTM_X).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-'} m</span>
+                                            </div>
+                                            <div class="flex justify-between font-mono text-slate-800">
+                                                <span>Y (Northing):</span>
+                                                <span class="font-bold">${p.UTM_Y != null ? Number(p.UTM_Y).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-'} m</span>
+                                            </div>
+                                        </div>
+                                        <div class="text-[9px] text-slate-400 italic border-t border-slate-100 pt-1">
+                                            Sumber: ${p.SUMBER_DATA || 'Batas Desa Skala 1:10.000'}${p.METADATA ? ` (${p.METADATA})` : ''}
+                                        </div>
+                                    </div>
+                                </div>
+                            `, { maxWidth: 340 });
+                        }}
+                    />
+                )}
+
                 <SearchSyncHandler onSearchComplete={handleSearchComplete} permanentProjects={permanentProjects} />
                 <MapFocusHandler target={focusTarget} />
 
@@ -536,7 +642,20 @@ const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVe
                         <Layers size={20} />
                     </button>
                     <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-2 py-1 bg-slate-800 text-white text-[10px] font-bold rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-xl">
-                        {showBatasDesa ? 'Sembunyikan Batas Desa' : 'Tampilkan Batas Desa'}
+                        {showBatasDesa ? 'Sembunyikan Batas Desa (133)' : 'Tampilkan Batas Desa (133)'}
+                    </span>
+                </div>
+
+                {/* Titik Batas Administrasi Toggle */}
+                <div className="group relative">
+                    <button
+                        onClick={() => setShowTitikBatas(!showTitikBatas)}
+                        className={`p-2.5 rounded-lg shadow-xl border transition-all duration-300 ${showTitikBatas ? 'bg-violet-600 text-white border-violet-700' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'}`}
+                    >
+                        <Crosshair size={20} />
+                    </button>
+                    <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-2 py-1 bg-slate-800 text-white text-[10px] font-bold rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-xl">
+                        {showTitikBatas ? 'Sembunyikan Titik Batas Adm (237)' : 'Tampilkan Titik Batas Adm (237)'}
                     </span>
                 </div>
 
@@ -615,6 +734,22 @@ const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVe
                         Kepadatan
                     </button>
                 </div>
+
+                {showTitikBatas && (
+                    <div className="mt-1 pt-2 border-t border-slate-200">
+                        <span className="text-[9px] font-bold text-slate-500 uppercase block mb-1">Titik Batas Adm (237)</span>
+                        <div className="space-y-1 text-[9px] text-slate-600">
+                            <div className="flex items-center gap-1.5">
+                                <span className="w-2.5 h-2.5 rounded-full bg-red-600 border border-white shadow-sm shrink-0"></span>
+                                <span>Simpul 3 Desa (20)</span>
+                            </div>
+                            <div className="flex items-center gap-1.5">
+                                <span className="w-2 h-2 rounded-full bg-violet-600 border border-white shadow-sm shrink-0 ml-0.5"></span>
+                                <span>Titik Batas 2 Desa (217)</span>
+                            </div>
+                        </div>
+                    </div>
+                )}
 
                 {vizMode === 'budget' && (
                     <div className="mt-1 pt-2 border-t border-slate-200">
