@@ -19,6 +19,7 @@ import {
     Navigation,
     Loader2,
     Layers,
+    LayoutGrid,
     Route,
     Search,
     ChevronLeft,
@@ -141,6 +142,8 @@ const InfrastrukturJalanMap: React.FC = () => {
     const [activeLayer, setActiveLayer] = useState<'streets' | 'satellite' | 'terrain' | 'google_streets' | 'google_hybrid'>('streets');
     const [showBatasDesa, setShowBatasDesa] = useState(true);
     const [batasDesaData, setBatasDesaData] = useState<any>(null);
+    const [showBatasKecamatan, setShowBatasKecamatan] = useState(true);
+    const [batasKecamatanData, setBatasKecamatanData] = useState<any>(null);
     const [roadsData, setRoadsData] = useState<RoadFeature[]>([]);
     const [pjuData, setPjuData] = useState<PjuFeature[]>([]);
     const [showPjuEksisting, setShowPjuEksisting] = useState(true);
@@ -166,10 +169,12 @@ const InfrastrukturJalanMap: React.FC = () => {
     useEffect(() => {
         Promise.all([
             fetch('/batas_desa.json').then(res => res.json()).catch(() => null),
+            fetch('/batas_kecamatan.geojson').then(res => res.json()).catch(() => null),
             fetch('/jaringan_jalan_lobar.geojson').then(res => res.json()).catch(() => null),
             fetch('/pju_senggigi_inti.geojson').then(res => res.json()).catch(() => null)
-        ]).then(([batas, roads, pju]: [any, RoadGeoJSON | null, { features?: PjuFeature[] } | null]) => {
+        ]).then(([batas, batasKec, roads, pju]: [any, any, RoadGeoJSON | null, { features?: PjuFeature[] } | null]) => {
             if (batas) setBatasDesaData(batas);
+            if (batasKec) setBatasKecamatanData(batasKec);
             if (roads?.features) setRoadsData(roads.features);
             if (pju?.features) setPjuData(pju.features);
             setIsLoading(false);
@@ -316,18 +321,38 @@ const InfrastrukturJalanMap: React.FC = () => {
                 <ZoomControl position="bottomright" />
                 <SearchControl />
 
-                {/* Batas Desa Layer */}
+                {/* Batas Desa Layer (133 Desa: 122 Definitif + 11 Desa Persiapan) */}
                 {showBatasDesa && batasDesaData && (
                     <GeoJSON
                         key="batas-desa-jalan"
                         data={batasDesaData}
-                        style={{
-                            color: '#f97316',
-                            weight: 1.2,
-                            opacity: 0.55,
-                            fillColor: '#fdba74',
-                            fillOpacity: 0.04
+                        style={(feature) => {
+                            const isPersiapan = feature?.properties?.STATUS_DESA === 'Desa Persiapan';
+                            return {
+                                color: isPersiapan ? '#c026d3' : '#f97316',
+                                weight: isPersiapan ? 2.5 : 1.4,
+                                dashArray: isPersiapan ? '6, 4' : undefined,
+                                opacity: isPersiapan ? 0.92 : 0.65,
+                                fillColor: isPersiapan ? '#d946ef' : '#fdba74',
+                                fillOpacity: isPersiapan ? 0.22 : 0.05
+                            };
                         }}
+                    />
+                )}
+
+                {/* Batas Kecamatan Layer (10 Kecamatan Update 2026) */}
+                {showBatasKecamatan && batasKecamatanData && (
+                    <GeoJSON
+                        key="batas-kec-jalan"
+                        data={batasKecamatanData}
+                        interactive={false}
+                        style={() => ({
+                            color: '#1e3a8a',
+                            weight: 2.6,
+                            dashArray: '8, 4, 2, 4',
+                            opacity: 0.9,
+                            fill: false
+                        })}
                     />
                 )}
 
@@ -752,7 +777,19 @@ const InfrastrukturJalanMap: React.FC = () => {
                         <Layers size={20} />
                     </button>
                     <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-2 py-1 bg-slate-800 text-white text-[10px] font-bold rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-xl">
-                        {showBatasDesa ? 'Sembunyikan Batas Desa' : 'Tampilkan Batas Desa'}
+                        {showBatasDesa ? 'Sembunyikan Batas Desa (133)' : 'Tampilkan Batas Desa (133)'}
+                    </span>
+                </div>
+
+                <div className="group relative">
+                    <button
+                        onClick={() => setShowBatasKecamatan(!showBatasKecamatan)}
+                        className={`p-2.5 rounded-lg shadow-xl border transition-all duration-300 ${showBatasKecamatan ? 'bg-blue-900 text-white border-blue-950' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'}`}
+                    >
+                        <LayoutGrid size={20} />
+                    </button>
+                    <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-2 py-1 bg-slate-800 text-white text-[10px] font-bold rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-xl">
+                        {showBatasKecamatan ? 'Sembunyikan Batas Kecamatan (10)' : 'Tampilkan Batas Kecamatan (10)'}
                     </span>
                 </div>
 

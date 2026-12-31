@@ -17,6 +17,7 @@ import {
     Navigation,
     Loader2,
     Layers,
+    LayoutGrid,
     GraduationCap,
     Search,
     MapPin,
@@ -140,6 +141,8 @@ const SarprasPendidikanMap: React.FC = () => {
     const [activeLayer, setActiveLayer] = useState<'streets' | 'satellite' | 'terrain' | 'google_streets' | 'google_hybrid'>('streets');
     const [showBatasDesa, setShowBatasDesa] = useState(true);
     const [batasDesaData, setBatasDesaData] = useState<any>(null);
+    const [showBatasKecamatan, setShowBatasKecamatan] = useState(true);
+    const [batasKecamatanData, setBatasKecamatanData] = useState<any>(null);
     const [tknData, setTknData] = useState<SarprasFeature[]>([]);
     const [sdnData, setSdnData] = useState<SarprasFeature[]>([]);
     const [smpnData, setSmpnData] = useState<SarprasFeature[]>([]);
@@ -164,11 +167,13 @@ const SarprasPendidikanMap: React.FC = () => {
     useEffect(() => {
         Promise.all([
             fetch('/batas_desa.json').then(res => res.json()).catch(() => null),
+            fetch('/batas_kecamatan.geojson').then(res => res.json()).catch(() => null),
             fetch('/sarpras_pendidikan_tkn.geojson').then(res => res.json()).catch(() => null),
             fetch('/sarpras_pendidikan_sdn.geojson').then(res => res.json()).catch(() => null),
             fetch('/sarpras_pendidikan_smpn.geojson').then(res => res.json()).catch(() => null)
-        ]).then(([batas, tkn, sdn, smpn]: [any, SarprasGeoJSON | null, SarprasGeoJSON | null, SarprasGeoJSON | null]) => {
+        ]).then(([batas, batasKec, tkn, sdn, smpn]: [any, any, SarprasGeoJSON | null, SarprasGeoJSON | null, SarprasGeoJSON | null]) => {
             if (batas) setBatasDesaData(batas);
+            if (batasKec) setBatasKecamatanData(batasKec);
             if (tkn?.features) {
                 setTknData(
                     tkn.features.map(f => ({
@@ -338,30 +343,39 @@ const SarprasPendidikanMap: React.FC = () => {
                 <ZoomControl position="bottomright" />
                 <SearchControl />
 
-                {/* Batas Desa Layer */}
+                {/* Batas Desa Layer (133 Desa: 122 Definitif + 11 Desa Persiapan) */}
                 {showBatasDesa && batasDesaData && (
                     <GeoJSON
                         key={`batas-sarpras-${tknData.length}-${sdnData.length}-${smpnData.length}`}
                         data={batasDesaData}
                         style={(feature) => {
+                            const isPersiapan = feature?.properties?.STATUS_DESA === 'Desa Persiapan';
                             const desaKey = normalizeName(feature?.properties?.DESA || '');
                             const c = countsByDesa[desaKey];
                             const total = (c?.tkn || 0) + (c?.sdn || 0) + (c?.smpn || 0);
                             return {
-                                color: '#f97316',
-                                weight: total > 0 ? 2 : 1.5,
-                                opacity: 0.7,
-                                fillColor: total > 0 ? '#fb923c' : '#fdba74',
-                                fillOpacity: total > 0 ? 0.14 : 0.05
+                                color: isPersiapan ? '#c026d3' : '#f97316',
+                                weight: isPersiapan ? 2.8 : (total > 0 ? 2 : 1.5),
+                                dashArray: isPersiapan ? '6, 4' : undefined,
+                                opacity: isPersiapan ? 0.95 : 0.85,
+                                fillColor: isPersiapan ? '#d946ef' : (total > 0 ? '#fb923c' : '#fdba74'),
+                                fillOpacity: isPersiapan ? 0.28 : (total > 0 ? 0.14 : 0.08)
                             };
                         }}
                         onEachFeature={(feature, layer) => {
                             if (feature.properties && feature.properties.DESA) {
-                                const desaKey = normalizeName(feature.properties.DESA);
+                                const desaNameStr = feature.properties.DESA;
+                                const isPersiapan = feature.properties.STATUS_DESA === 'Desa Persiapan';
+                                const cleanDesaName = desaNameStr.replace(/^(desa\s+)?persiapan\s+/i, '').trim();
+                                const displayDesaTitle = isPersiapan ? `Desa Persiapan ${cleanDesaName}` : `Desa ${desaNameStr}`;
+                                const desaKey = normalizeName(desaNameStr);
                                 const c = countsByDesa[desaKey] || { tkn: 0, sdn: 0, smpn: 0 };
                                 layer.bindPopup(`
-                                    <div class="p-1 min-w-[190px]">
-                                        <h4 class="font-bold text-lobar-blue text-sm border-b pb-1 mb-2">Desa ${feature.properties.DESA}</h4>
+                                    <div class="p-1 min-w-[205px]">
+                                        <div class="flex items-center justify-between gap-2 border-b pb-1 mb-2">
+                                            <h4 class="font-bold ${isPersiapan ? 'text-fuchsia-700' : 'text-lobar-blue'} text-sm">${displayDesaTitle}</h4>
+                                            ${isPersiapan ? '<span class="px-1.5 py-0.5 rounded text-[8px] font-bold bg-fuchsia-100 text-fuchsia-700 border border-fuchsia-200 uppercase whitespace-nowrap">Persiapan</span>' : ''}
+                                        </div>
                                         <div class="space-y-1">
                                             <div class="flex justify-between items-center gap-4">
                                                 <span class="text-[10px] text-slate-500 uppercase font-bold">Kecamatan</span>
@@ -397,6 +411,44 @@ const SarprasPendidikanMap: React.FC = () => {
                                     });
                                 }
                             });
+                        }}
+                    />
+                )}
+
+                {/* Batas Kecamatan Layer (10 Kecamatan Update 2026) */}
+                {showBatasKecamatan && batasKecamatanData && (
+                    <GeoJSON
+                        key={`batas-kec-sarpras-${showBatasDesa ? 'overlay' : 'solo'}`}
+                        data={batasKecamatanData}
+                        interactive={!showBatasDesa}
+                        style={() => ({
+                            color: '#1e3a8a',
+                            weight: showBatasDesa ? 2.6 : 2.8,
+                            dashArray: '8, 4, 2, 4',
+                            opacity: 0.9,
+                            fill: !showBatasDesa,
+                            fillColor: '#1d4ed8',
+                            fillOpacity: showBatasDesa ? 0 : 0.08
+                        })}
+                        onEachFeature={(feature, layer) => {
+                            if (showBatasDesa) return;
+                            const p = feature.properties || {};
+                            layer.bindPopup(`
+                                <div class="p-1 min-w-[205px]">
+                                    <div class="text-[9px] font-bold uppercase tracking-wider text-blue-600">Batas Administrasi Kecamatan</div>
+                                    <h4 class="font-extrabold text-slate-900 text-sm border-b pb-1 mb-2">Kecamatan ${p.KECAMATAN || '-'}</h4>
+                                    <div class="space-y-1.5 text-[11px]">
+                                        <div class="flex justify-between items-center gap-4">
+                                            <span class="text-[9px] text-slate-500 uppercase font-bold">Luas Wilayah</span>
+                                            <span class="font-extrabold text-blue-800">${p.LUAS_KM2 != null ? Number(p.LUAS_KM2).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-'} Km²</span>
+                                        </div>
+                                        <div class="flex justify-between items-center gap-4">
+                                            <span class="text-[9px] text-slate-500 uppercase font-bold">Luas (Hektar)</span>
+                                            <span class="font-semibold text-slate-700">${p.LUAS_HA != null ? Number(p.LUAS_HA).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-'} Ha</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            `);
                         }}
                     />
                 )}
@@ -758,7 +810,19 @@ const SarprasPendidikanMap: React.FC = () => {
                         <Layers size={20} />
                     </button>
                     <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-2 py-1 bg-slate-800 text-white text-[10px] font-bold rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-xl">
-                        {showBatasDesa ? 'Sembunyikan Batas Desa' : 'Tampilkan Batas Desa'}
+                        {showBatasDesa ? 'Sembunyikan Batas Desa (133)' : 'Tampilkan Batas Desa (133)'}
+                    </span>
+                </div>
+
+                <div className="group relative">
+                    <button
+                        onClick={() => setShowBatasKecamatan(!showBatasKecamatan)}
+                        className={`p-2.5 rounded-lg shadow-xl border transition-all duration-300 ${showBatasKecamatan ? 'bg-blue-900 text-white border-blue-950' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'}`}
+                    >
+                        <LayoutGrid size={20} />
+                    </button>
+                    <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-2 py-1 bg-slate-800 text-white text-[10px] font-bold rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-xl">
+                        {showBatasKecamatan ? 'Sembunyikan Batas Kecamatan (10)' : 'Tampilkan Batas Kecamatan (10)'}
                     </span>
                 </div>
 
