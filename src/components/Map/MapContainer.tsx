@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react'
 import { MapContainer as LMapContainer, TileLayer, ZoomControl, Marker, Popup, Circle, useMap, GeoJSON } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
-import { Map as MapIcon, Satellite, Mountain, Navigation, Loader2, Layers, Globe, Printer, Crosshair, LayoutGrid, GraduationCap, Route, Lightbulb, ChevronLeft, ChevronRight, SlidersHorizontal, Search, MapPin, X } from 'lucide-react';
+import { Map as MapIcon, Satellite, Mountain, Navigation, Loader2, Layers, Globe, Printer, GraduationCap, Route, Lightbulb, ChevronLeft, ChevronRight, SlidersHorizontal, Search, MapPin, X } from 'lucide-react';
 import SearchControl from './SearchControl';
 import ProjectMarkers from './ProjectMarkers';
 import MapPrintModal from './MapPrintModal';
@@ -1364,45 +1364,6 @@ const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVe
                     </button>
                     <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-2 py-1 bg-slate-800 text-white text-[10px] rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
                         Lokasi Saya
-                    </span>
-                </div>
-
-                {/* Batas Desa Toggle */}
-                <div className="group relative">
-                    <button
-                        onClick={() => setShowBatasDesa(!showBatasDesa)}
-                        className={`p-2.5 rounded-lg shadow-xl border transition-all duration-300 ${showBatasDesa ? 'bg-orange-500 text-white border-orange-600' : 'bg-white text-slate-400 border-slate-200 hover:bg-slate-50'}`}
-                    >
-                        <Layers size={20} />
-                    </button>
-                    <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-2 py-1 bg-slate-800 text-white text-[10px] font-bold rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-xl">
-                        {showBatasDesa ? 'Sembunyikan Batas Desa (133)' : 'Tampilkan Batas Desa (133)'}
-                    </span>
-                </div>
-
-                {/* Batas Kecamatan Toggle */}
-                <div className="group relative">
-                    <button
-                        onClick={() => setShowBatasKecamatan(!showBatasKecamatan)}
-                        className={`p-2.5 rounded-lg shadow-xl border transition-all duration-300 ${showBatasKecamatan ? 'bg-blue-900 text-white border-blue-950' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'}`}
-                    >
-                        <LayoutGrid size={20} />
-                    </button>
-                    <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-2 py-1 bg-slate-800 text-white text-[10px] font-bold rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-xl">
-                        {showBatasKecamatan ? 'Sembunyikan Batas Kecamatan (10)' : 'Tampilkan Batas Kecamatan (10)'}
-                    </span>
-                </div>
-
-                {/* Titik Batas Administrasi Toggle */}
-                <div className="group relative">
-                    <button
-                        onClick={() => setShowTitikBatas(!showTitikBatas)}
-                        className={`p-2.5 rounded-lg shadow-xl border transition-all duration-300 ${showTitikBatas ? 'bg-violet-600 text-white border-violet-700' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'}`}
-                    >
-                        <Crosshair size={20} />
-                    </button>
-                    <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-2 py-1 bg-slate-800 text-white text-[10px] font-bold rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-xl">
-                        {showTitikBatas ? 'Sembunyikan Titik Batas Adm (237)' : 'Tampilkan Titik Batas Adm (237)'}
                     </span>
                 </div>
 
