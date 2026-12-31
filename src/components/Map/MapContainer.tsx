@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { MapContainer as LMapContainer, TileLayer, ZoomControl, Marker, Popup, Circle, useMap, GeoJSON } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
-import { Map as MapIcon, Satellite, Mountain, Navigation, Loader2, Layers, Globe, Printer, Crosshair } from 'lucide-react';
+import { Map as MapIcon, Satellite, Mountain, Navigation, Loader2, Layers, Globe, Printer, Crosshair, LayoutGrid } from 'lucide-react';
 import SearchControl from './SearchControl';
 import ProjectMarkers from './ProjectMarkers';
 import MapPrintModal from './MapPrintModal';
@@ -100,6 +100,8 @@ const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVe
     );
     const [batasDesaData, setBatasDesaData] = useState<any>(null);
     const [showBatasDesa, setShowBatasDesa] = useState(true);
+    const [batasKecamatanData, setBatasKecamatanData] = useState<any>(null);
+    const [showBatasKecamatan, setShowBatasKecamatan] = useState(true);
     const [titikBatasData, setTitikBatasData] = useState<any>(null);
     const [showTitikBatas, setShowTitikBatas] = useState(false);
     const [isPrintOpen, setIsPrintOpen] = useState(false);
@@ -193,6 +195,11 @@ const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVe
             .then(res => res.json())
             .then(data => setBatasDesaData(data))
             .catch(err => console.error("Error loading boundaries:", err));
+
+        fetch('/batas_kecamatan.geojson')
+            .then(res => res.json())
+            .then(data => setBatasKecamatanData(data))
+            .catch(err => console.error("Error loading batas kecamatan:", err));
 
         fetch('/titik_batas_adm.geojson')
             .then(res => res.json())
@@ -511,6 +518,52 @@ const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVe
                     />
                 )}
 
+                {showBatasKecamatan && batasKecamatanData && (
+                    <GeoJSON
+                        key={`batas-kecamatan-${showBatasDesa ? 'overlay' : 'solo'}`}
+                        data={batasKecamatanData}
+                        interactive={!showBatasDesa}
+                        style={() => ({
+                            color: '#1e3a8a',
+                            weight: showBatasDesa ? 2.6 : 2.8,
+                            dashArray: '8, 4, 2, 4',
+                            opacity: 0.9,
+                            fill: !showBatasDesa,
+                            fillColor: '#1d4ed8',
+                            fillOpacity: showBatasDesa ? 0 : 0.08
+                        })}
+                        onEachFeature={(feature, layer) => {
+                            if (showBatasDesa) return;
+                            const p = feature.properties || {};
+                            layer.bindPopup(`
+                                <div class="p-1 min-w-[205px]">
+                                    <div class="text-[9px] font-bold uppercase tracking-wider text-blue-600">Batas Administrasi Kecamatan</div>
+                                    <h4 class="font-extrabold text-slate-900 text-sm border-b pb-1 mb-2">Kecamatan ${p.KECAMATAN || '-'}</h4>
+                                    <div class="space-y-1.5 text-[11px]">
+                                        <div class="flex justify-between items-center gap-4">
+                                            <span class="text-[9px] text-slate-500 uppercase font-bold">Luas Wilayah</span>
+                                            <span class="font-extrabold text-blue-800">${p.LUAS_KM2 != null ? Number(p.LUAS_KM2).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-'} Km²</span>
+                                        </div>
+                                        <div class="flex justify-between items-center gap-4">
+                                            <span class="text-[9px] text-slate-500 uppercase font-bold">Luas (Hektar)</span>
+                                            <span class="font-semibold text-slate-700">${p.LUAS_HA != null ? Number(p.LUAS_HA).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-'} Ha</span>
+                                        </div>
+                                        <div class="flex justify-between items-center gap-4">
+                                            <span class="text-[9px] text-slate-500 uppercase font-bold">Kabupaten</span>
+                                            <span class="font-semibold text-slate-700">${p.KABUPATEN || 'Lombok Barat'}</span>
+                                        </div>
+                                    </div>
+                                    <p class="text-[8px] text-slate-400 mt-2 italic border-t pt-1">${p.SUMBER || ''}</p>
+                                </div>
+                            `);
+                            layer.on({
+                                mouseover: (e) => e.target.setStyle({ fillOpacity: 0.22, weight: 3.5 }),
+                                mouseout: (e) => e.target.setStyle({ fillOpacity: 0.08, weight: 2.8 })
+                            });
+                        }}
+                    />
+                )}
+
                 {showTitikBatas && titikBatasData && (
                     <GeoJSON
                         key="titik-batas-adm-layer"
@@ -649,6 +702,19 @@ const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVe
                     </span>
                 </div>
 
+                {/* Batas Kecamatan Toggle */}
+                <div className="group relative">
+                    <button
+                        onClick={() => setShowBatasKecamatan(!showBatasKecamatan)}
+                        className={`p-2.5 rounded-lg shadow-xl border transition-all duration-300 ${showBatasKecamatan ? 'bg-blue-900 text-white border-blue-950' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'}`}
+                    >
+                        <LayoutGrid size={20} />
+                    </button>
+                    <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-2 py-1 bg-slate-800 text-white text-[10px] font-bold rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-xl">
+                        {showBatasKecamatan ? 'Sembunyikan Batas Kecamatan (10)' : 'Tampilkan Batas Kecamatan (10)'}
+                    </span>
+                </div>
+
                 {/* Titik Batas Administrasi Toggle */}
                 <div className="group relative">
                     <button
@@ -738,18 +804,28 @@ const MapContainer: React.FC<MapContainerProps> = ({ selectedProject, selectedVe
                     </button>
                 </div>
 
-                {showBatasDesa && vizMode === 'default' && (
+                {(showBatasDesa || showBatasKecamatan) && vizMode === 'default' && (
                     <div className="mt-1 pt-2 border-t border-slate-200">
-                        <span className="text-[9px] font-bold text-slate-500 uppercase block mb-1">Batas Wilayah (133)</span>
+                        <span className="text-[9px] font-bold text-slate-500 uppercase block mb-1">Batas Wilayah</span>
                         <div className="space-y-1 text-[9px] text-slate-600">
-                            <div className="flex items-center gap-1.5">
-                                <span className="w-3 h-2.5 rounded-sm bg-orange-500/20 border-2 border-orange-500 shrink-0"></span>
-                                <span>Desa Definitif (122)</span>
-                            </div>
-                            <div className="flex items-center gap-1.5">
-                                <span className="w-3 h-2.5 rounded-sm bg-fuchsia-500/30 border-2 border-dashed border-fuchsia-600 shrink-0"></span>
-                                <span>Desa Persiapan (11)</span>
-                            </div>
+                            {showBatasKecamatan && (
+                                <div className="flex items-center gap-1.5">
+                                    <span className="w-3 h-0 border-t-2 border-dashed border-blue-900 shrink-0"></span>
+                                    <span>Batas Kecamatan (10)</span>
+                                </div>
+                            )}
+                            {showBatasDesa && (
+                                <>
+                                    <div className="flex items-center gap-1.5">
+                                        <span className="w-3 h-2.5 rounded-sm bg-orange-500/20 border-2 border-orange-500 shrink-0"></span>
+                                        <span>Desa Definitif (122)</span>
+                                    </div>
+                                    <div className="flex items-center gap-1.5">
+                                        <span className="w-3 h-2.5 rounded-sm bg-fuchsia-500/30 border-2 border-dashed border-fuchsia-600 shrink-0"></span>
+                                        <span>Desa Persiapan (11)</span>
+                                    </div>
+                                </>
+                            )}
                         </div>
                     </div>
                 )}

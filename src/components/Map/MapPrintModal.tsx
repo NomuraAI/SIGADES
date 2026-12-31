@@ -119,6 +119,7 @@ const MapPrintModal: React.FC<MapPrintModalProps> = ({
 
     // Additional overlay layer toggles
     const [showBatas, setShowBatas] = useState(true);
+    const [showBatasKec, setShowBatasKec] = useState(true);
     const [showJalan, setShowJalan] = useState(true);
     const [showTkn, setShowTkn] = useState(false);
     const [showSdn, setShowSdn] = useState(false);
@@ -130,6 +131,7 @@ const MapPrintModal: React.FC<MapPrintModalProps> = ({
 
     // Loaded GeoJSON layers
     const [neighborsData, setNeighborsData] = useState<any[]>([]);
+    const [batasKecData, setBatasKecData] = useState<any[]>([]);
     const [jalanData, setJalanData] = useState<any[]>([]);
     const [tknData, setTknData] = useState<any[]>([]);
     const [sdnData, setSdnData] = useState<any[]>([]);
@@ -163,8 +165,9 @@ const MapPrintModal: React.FC<MapPrintModalProps> = ({
             fetch('/sarpras_pendidikan_sdn.geojson').then(r => r.json()).catch(() => ({ features: [] })),
             fetch('/sarpras_pendidikan_smpn.geojson').then(r => r.json()).catch(() => ({ features: [] })),
             fetch('/pju_senggigi_inti.geojson').then(r => r.json()).catch(() => ({ features: [] })),
-            fetch('/titik_batas_adm.geojson').then(r => r.json()).catch(() => ({ features: [] }))
-        ]).then(([neighbors, jalan, tkn, sdn, smpn, pju, titikBatas]) => {
+            fetch('/titik_batas_adm.geojson').then(r => r.json()).catch(() => ({ features: [] })),
+            fetch('/batas_kecamatan.geojson').then(r => r.json()).catch(() => ({ features: [] }))
+        ]).then(([neighbors, jalan, tkn, sdn, smpn, pju, titikBatas, batasKec]) => {
             setNeighborsData(neighbors.features || []);
             setJalanData(jalan.features || []);
             setTknData(tkn.features || []);
@@ -172,6 +175,7 @@ const MapPrintModal: React.FC<MapPrintModalProps> = ({
             setSmpnData(smpn.features || []);
             setPjuData(pju.features || []);
             setTitikBatasData(titikBatas.features || []);
+            setBatasKecData(batasKec.features || []);
         });
     }, []);
 
@@ -513,6 +517,9 @@ const MapPrintModal: React.FC<MapPrintModalProps> = ({
         if (showVillageDots) {
             pointAndLineItems.push({ color: '#0284c7', stroke: '#ffffff', label: 'Titik Kantor Desa', kind: 'circle' });
         }
+        if (showBatasKec) {
+            pointAndLineItems.push({ color: '#1e3a8a', label: 'Batas Kecamatan (10)', kind: 'line' });
+        }
         if (showJalan) {
             pointAndLineItems.push({ color: '#15803d', label: 'Jalan Kab. Mantap', kind: 'line' });
             pointAndLineItems.push({ color: '#dc2626', label: 'Jalan Kab. Tdk Mantap', kind: 'line' });
@@ -576,7 +583,7 @@ const MapPrintModal: React.FC<MapPrintModalProps> = ({
         }
 
         return { pointAndLineItems, thematicGrid };
-    }, [showBatas, showVillageDots, showJalan, showTkn, showSdn, showSmpn, showPju, showTitikBatas, selectedDesa, selectedKec, basemap, printVizMode]);
+    }, [showBatas, showBatasKec, showVillageDots, showJalan, showTkn, showSdn, showSmpn, showPju, showTitikBatas, selectedDesa, selectedKec, basemap, printVizMode]);
 
     // Unique village dots from projects
     const villageDots = useMemo(() => {
@@ -1087,6 +1094,10 @@ const MapPrintModal: React.FC<MapPrintModalProps> = ({
                                     <span className="font-semibold text-slate-700">Titik Batas Adm (237)</span>
                                 </label>
                                 <label className="flex items-center gap-2 p-2 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                    <input type="checkbox" checked={showBatasKec} onChange={e => setShowBatasKec(e.target.checked)} className="accent-blue-900" />
+                                    <span className="font-semibold text-slate-700">Batas Kecamatan (10)</span>
+                                </label>
+                                <label className="flex items-center gap-2 p-2 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
                                     <input type="checkbox" checked={showVillageDots} onChange={e => setShowVillageDots(e.target.checked)} className="accent-sky-500" />
                                     <span className="font-semibold text-slate-700">Titik Kantor Desa</span>
                                 </label>
@@ -1348,6 +1359,10 @@ const MapPrintModal: React.FC<MapPrintModalProps> = ({
                 <label className="inline-flex items-center gap-1.5 cursor-pointer">
                     <input type="checkbox" checked={showTitikBatas} onChange={e => setShowTitikBatas(e.target.checked)} className="accent-violet-400" />
                     <span>Titik Batas Adm (237)</span>
+                </label>
+                <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" checked={showBatasKec} onChange={e => setShowBatasKec(e.target.checked)} className="accent-blue-400" />
+                    <span>Batas Kec (10)</span>
                 </label>
                 <label className="inline-flex items-center gap-1.5 cursor-pointer">
                     <input type="checkbox" checked={showVillageDots} onChange={e => setShowVillageDots(e.target.checked)} className="accent-sky-400" />
@@ -1646,6 +1661,24 @@ const MapPrintModal: React.FC<MapPrintModalProps> = ({
                                                 fill={isEks ? '#eab308' : '#06b6d4'}
                                                 stroke="#0f172a"
                                                 strokeWidth={0.5}
+                                            />
+                                        );
+                                    })}
+
+                                {/* Batas Kecamatan (10) */}
+                                {showBatasKec &&
+                                    batasKecData.map((f, idx) => {
+                                        const d = geomToPath(f.geometry, project);
+                                        if (!d) return null;
+                                        return (
+                                            <path
+                                                key={`batas-kec-${idx}`}
+                                                d={d}
+                                                fill="none"
+                                                stroke="#1e3a8a"
+                                                strokeWidth={1.8}
+                                                strokeDasharray="6,2.5,1.5,2.5"
+                                                strokeLinejoin="round"
                                             />
                                         );
                                     })}
